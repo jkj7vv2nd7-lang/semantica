@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SEMANTICA — 言葉が物理になる2.5D英単語RPG</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-bg: #090c12;
+      --ink-panel: rgba(15, 21, 32, 0.78);
+      --washi: #f4efe6;
+      --washi-muted: #a6a29a;
+      --cyan-glow: #00e5ff;
+      --gold-glow: #ffd54f;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #151e2e 0%, #090c12 58%, #05070a 100%);
+      color: var(--washi);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .font-editorial { font-family: 'Noto Serif JP', Georgia, serif; }
+    .glass-panel {
+      background: var(--ink-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 239, 230, 0.12);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    .glass-cyan {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.15);
+    }
+    .glass-gold {
+      background: rgba(255, 213, 79, 0.09);
+      border: 1px solid rgba(255, 213, 79, 0.38);
+      box-shadow: 0 0 22px rgba(255, 213, 79, 0.14);
+    }
+    .word-card {
+      touch-action: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .word-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.65);
+      box-shadow: 0 10px 28px rgba(0, 229, 255, 0.22);
+    }
+    .word-card.selected {
+      border-color: var(--gold-glow);
+      box-shadow: 0 0 24px rgba(255, 213, 79, 0.35);
+      transform: translateY(-6px);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 229, 255, 0.25); }
+      50% { box-shadow: 0 0 26px rgba(0, 229, 255, 0.6); }
+    }
+    .pulse-cyan { animation: pulseGlow 2.4s infinite; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(244, 239, 230, 0.2); border-radius: 999px; }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400/30 to-amber-300/30 border border-cyan-300/50 flex items-center justify-center shrink-0">
+          <span class="text-cyan-300 font-editorial font-bold text-sm">S</span>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="font-editorial font-bold tracking-widest text-base sm:text-lg text-[#f4efe6]">SEMANTICA</h1>
+            <span id="noahFormBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">NOAH · Droplet</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Mode Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-black/30 p-1 rounded-full border border-white/10">
+        <button data-tab="world" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition bg-cyan-400/20 text-cyan-200 border border-cyan-400/40" data-i18n="tab_world">箱庭ワールド</button>
+        <button data-tab="atlas" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-[#a6a29a] hover:text-[#f4efe6] transition" data-i18n="tab_atlas">教科書アトラス</button>
+        <button data-tab="forge" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-[#a6a29a] hover:text-[#f4efe6] transition" data-i18n="tab_forge">語源錬金術</button>
+        <button data-tab="codex" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-[#a6a29a] hover:text-[#f4efe6] transition" data-i18n="tab_codex">単語図鑑</button>
+        <button data-tab="analytics" class="tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium text-[#a6a29a] hover:text-[#f4efe6] transition" data-i18n="tab_analytics">記憶分析</button>
+      </nav>
+
+      <!-- Right Controls: Streak, Coins, Mute, Lang -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold" title="Daily Streak">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+          <span id="streakCount">1</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold" title="Resonance Coins">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span id="coinCount">120</span>
+        </div>
+        <button id="shopBtn" class="p-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[#f4efe6] transition" title="Ink Shop">
+          <i data-lucide="shield" class="w-4 h-4 text-amber-300"></i>
+        </button>
+        <button id="muteBtn" class="p-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[#f4efe6] transition" title="Sound Toggle">
+          <i data-lucide="volume-2" class="w-4 h-4 text-cyan-300"></i>
+        </button>
+        <select id="langSelect" class="bg-black/50 border border-white/20 rounded-full px-2.5 py-1 text-xs text-[#f4efe6] focus:outline-none focus:border-cyan-400">
+          <option value="ja">日本語</option>
+          <option value="en">EN</option>
+          <option value="ko">한국어</option>
+          <option value="es">ES</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Bar -->
+    <div class="flex md:hidden items-center justify-between gap-1 mt-2 pt-2 border-t border-white/10 overflow-x-auto">
+      <button data-tab="world" class="tab-btn flex-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-cyan-400/20 text-cyan-200 whitespace-nowrap" data-i18n="tab_world">箱庭</button>
+      <button data-tab="atlas" class="tab-btn flex-1 px-2 py-1 rounded-lg text-[11px] font-medium text-[#a6a29a] whitespace-nowrap" data-i18n="tab_atlas">教科書</button>
+      <button data-tab="forge" class="tab-btn flex-1 px-2 py-1 rounded-lg text-[11px] font-medium text-[#a6a29a] whitespace-nowrap" data-i18n="tab_forge">語源</button>
+      <button data-tab="codex" class="tab-btn flex-1 px-2 py-1 rounded-lg text-[11px] font-medium text-[#a6a29a] whitespace-nowrap" data-i18n="tab_codex">図鑑</button>
+      <button data-tab="analytics" class="tab-btn flex-1 px-2 py-1 rounded-lg text-[11px] font-medium text-[#a6a29a] whitespace-nowrap" data-i18n="tab_analytics">分析</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 flex flex-col gap-4">
+
+    <!-- VIEW 1: 2.5D DIORAMA & SEMANTIC ACTION WORLD -->
+    <section id="view-world" class="flex flex-col lg:grid lg:grid-cols-12 gap-4 flex-1">
+      <!-- Left/Center: 2.5D Isometric Canvas + Encounter Overlay -->
+      <div class="lg:col-span-8 flex flex-col gap-3">
+        <!-- Top Status Strip -->
+        <div class="glass-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span id="activePublisherPill" class="px-2.5 py-1 rounded-full text-xs bg-white/5 border border-white/15 text-[#f4efe6]">東京書籍 · NEW HORIZON</span>
+            <div class="flex items-center gap-1.5 text-xs text-[#a6a29a]">
+              <span data-i18n="daily_focus">今日の集中:</span>
+              <span id="dailyProgressText" class="text-cyan-300 font-semibold">0 / 10</span>
+              <div class="w-20 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="dailyProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-300 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="tierSelectBtn" class="px-2.5 py-1 rounded-full text-xs bg-cyan-500/10 border border-cyan-400/30 text-cyan-200 hover:bg-cyan-500/20 transition">
+              <span id="currentTierLabel">Tier 1 · 中1〜2 村</span>
+            </button>
+            <button id="decayTestBtn" class="px-2.5 py-1 rounded-full text-xs bg-rose-500/15 border border-rose-400/30 text-rose-200 hover:bg-rose-500/25 transition" data-i18n="simulate_entropy">忘却テスト</button>
+          </div>
+        </div>
+
+        <!-- 2.5D Diorama Canvas Container -->
+        <div class="relative glass-panel rounded-3xl overflow-hidden border border-white/15 h-[360px] sm:h-[430px] flex flex-col">
+          <canvas id="dioramaCanvas" class="w-full h-full block cursor-pointer"></canvas>
+
+          <!-- Floating Encounter Prompt (Top Left) -->
+          <div id="encounterBanner" class="absolute top-3 left-3 right-3 sm:right-auto sm:max-w-md glass-panel rounded-2xl p-3 border border-cyan-400/30 pointer-events-auto">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span id="encounterTypeBadge" class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold">SEMANTIC ACTION</span>
+              <div class="flex items-center gap-1.5">
+                <button id="voiceBoostBtn" class="px-2 py-0.5 rounded-full text-[11px] bg-amber-400/15 border border-amber-300/40 text-amber-200 hover:bg-amber-400/25 flex items-center gap-1 transition">
+                  <i data-lucide="mic" class="w-3 h-3"></i>
+                  <span data-i18n="voice_btn">音声詠唱 3x</span>
+                </button>
+                <button id="bossToggleBtn" class="px-2 py-0.5 rounded-full text-[11px] bg-purple-500/20 border border-purple-400/40 text-purple-200 hover:bg-purple-500/30 transition" data-i18n="boss_mode">スペル戦</button>
+              </div>
+            </div>
+            <p id="encounterPromptText" class="text-xs sm:text-sm text-[#f4efe6] leading-relaxed font-medium"></p>
+            <p id="noahHintText" class="text-[11px] text-cyan-300/90 mt-1"></p>
+          </div>
+
+          <!-- Boss Spelling Input Overlay (Hidden unless Boss Mode) -->
+          <div id="bossSpellingBox" class="hidden absolute bottom-3 left-3 right-3 glass-panel rounded-2xl p-3 border border-amber-400/40">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs text-amber-300 font-semibold" id="bossMeaningPrompt">意味から英単語を詠唱せよ</span>
+              <button id="bossAudioBtn" class="px-2.5 py-1 rounded-full text-xs bg-white/10 hover:bg-white/20 text-[#f4efe6] flex items-center gap-1">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> <span data-i18n="listen">発音</span>
+              </button>
+            </div>
+            <div class="flex gap-2">
+              <input id="bossInput" type="text" autocomplete="off" placeholder="Type English spelling..." class="flex-1 bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-sm text-[#f4efe6] focus:outline-none focus:border-amber-400" />
+              <button id="bossSubmitBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm hover:opacity-90 transition" data-i18n="cast_spell">詠唱</button>
+            </div>
+          </div>
+
+          <!-- Yesterday's Ghost Sync Pill -->
+          <button id="ghostSyncBtn" class="hidden absolute bottom-3 right-3 glass-gold rounded-full px-3 py-1.5 text-xs font-semibold text-amber-200 flex items-center gap-1.5 hover:scale-105 transition">
+            <i data-lucide="ghost" class="w-3.5 h-3.5"></i>
+            <span data-i18n="ghost_help">昨日の自分を助ける (+30)</span>
+          </button>
+        </div>
+
+        <!-- Hand of 4 Semantic Word Cards (Thumb Reach) -->
+        <div id="cardHandContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Active Word Inspector + Guild + Tapestry -->
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <!-- Word Inspector Card -->
+        <div class="glass-panel rounded-3xl p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 id="inspLemma" class="font-editorial text-2xl font-bold text-[#f4efe6]">lantern</h2>
+                <span id="inspPos" class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">noun</span>
+              </div>
+              <p id="inspIpa" class="text-xs text-[#a6a29a] mt-0.5">/ˈlæn.tən/ · CEFR A2</p>
+            </div>
+            <button id="inspSpeakBtn" class="p-2.5 rounded-full glass-cyan text-cyan-300 hover:scale-105 transition" title="Pronounce">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="inspMeaning" class="text-sm font-medium text-amber-200">提灯、ランタン、灯火</p>
+          <div class="bg-black/35 rounded-xl p-3 border border-white/10">
+            <p id="inspSentenceEn" class="text-xs sm:text-sm text-[#f4efe6] leading-relaxed"></p>
+            <p id="inspSentenceLoc" class="text-xs text-[#a6a29a] mt-1"></p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#a6a29a]">
+            <span id="inspEtymology">語源: 光を囲う灯り</span>
+            <span id="inspRetention" class="text-cyan-300 font-semibold">記憶保持率: 100%</span>
+          </div>
+        </div>
+
+        <!-- Daily Tapestry & Context Drama -->
+        <div class="glass-panel rounded-3xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+              <span data-i18n="daily_tapestry">今日の言霊タペストリー</span>
+            </h3>
+            <button id="dramaBtn" class="text-[11px] px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[#f4efe6] transition" data-i18n="context_drama">文脈ドラマ</button>
+          </div>
+          <canvas id="tapestryCanvas" width="320" height="120" class="w-full h-28 rounded-xl border border-white/10 bg-[#0b0f17]"></canvas>
+          <div class="flex items-center justify-between text-xs text-[#a6a29a]">
+            <span id="tapestryCaption">今日解放した言葉が1枚の絵になります</span>
+            <span id="masteredBadge" class="text-cyan-300 font-semibold">0 / 60</span>
+          </div>
+        </div>
+
+        <!-- Global Ink Guild -->
+        <div class="glass-panel rounded-3xl p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>
+              <span data-i18n="ink_guild">墨のギルド共闘</span>
+            </h3>
+            <span class="text-[11px] text-[#a6a29a]">Boss HP: <strong id="guildBossHp" class="text-rose-300">2,400</strong></span>
+          </div>
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div id="guildBossBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300" style="width: 80%"></div>
+          </div>
+          <div id="guildMembersList" class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TEXTBOOK ATLAS (ALL 17 PUBLISHERS + MEXT BENCHMARKS) -->
+    <section id="view-atlas" class="hidden flex-col gap-4">
+      <div class="glass-panel rounded-3xl p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#f4efe6]" data-i18n="atlas_title">教科書完全網羅アトラス（中学6社・高校11社）</h2>
+            <p class="text-xs sm:text-sm text-[#a6a29a] mt-1" data-i18n="atlas_sub">文部科学省・学習指導要領の基準語数（小600〜700 / 中1,600〜1,800 / 高1,800〜2,500＝計4,000〜5,000語）に基づく設計。現在は厳選60語シードを内蔵し、JSON読込で拡張可能です。</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl glass-cyan text-xs font-semibold text-cyan-200 hover:bg-cyan-500/20 transition">
+              <span data-i18n="import_json">JSON読込</span>
+              <input id="jsonImportInput" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="jsonExportBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-[#f4efe6] transition" data-i18n="export_json">JSON書出</button>
+          </div>
+        </div>
+
+        <!-- MEXT Official Benchmarks -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="bg-black/35 rounded-2xl p-3.5 border border-white/10">
+            <div class="text-[11px] text-[#a6a29a]">小学校（基準）</div>
+            <div class="text-lg font-bold text-[#f4efe6] mt-0.5">600〜700語</div>
+          </div>
+          <div class="bg-black/35 rounded-2xl p-3.5 border border-white/10">
+            <div class="text-[11px] text-[#a6a29a]">中学校 全6社（累計）</div>
+            <div class="text-lg font-bold text-cyan-300 mt-0.5">2,200〜2,500語</div>
+          </div>
+          <div class="bg-black/35 rounded-2xl p-3.5 border border-white/10">
+            <div class="text-[11px] text-[#a6a29a]">高校 全11社（卒業時累計）</div>
+            <div class="text-lg font-bold text-amber-300 mt-0.5">4,000〜5,000語</div>
+          </div>
+          <div class="bg-black/35 rounded-2xl p-3.5 border border-cyan-400/30">
+            <div class="text-[11px] text-cyan-300">現在搭載シード（検証済）</div>
+            <div id="atlasSeedCount" class="text-lg font-bold text-[#f4efe6] mt-0.5">60語（即時拡張可）</div>
+          </div>
+        </div>
+
+        <!-- Publisher Grids -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2.5">中学校 検定教科書 全6社</h3>
+            <div id="jhsPublisherGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2.5">高等学校 検定教科書 全11社</h3>
+            <div id="hsPublisherGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ETYMOLOGY ALCHEMY FORGE -->
+    <section id="view-forge" class="hidden flex-col gap-4">
+      <div class="glass-panel rounded-3xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-[#f4efe6]" data-i18n="forge_title">語源錬金術（Etymology Alchemy Forge）</h2>
+            <p class="text-xs text-[#a6a29a] mt-1" data-i18n="forge_sub">接頭辞・語根・接尾辞のカケラを組み合わせて新しい英単語を錬成しましょう。</p>
+          </div>
+          <button id="forgeClearBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-[#f4efe6] self-start" data-i18n="clear_anvil">リセット</button>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-4">
+          <div class="md:col-span-5 bg-black/40 rounded-2xl p-4 border border-white/10 flex flex-col items-center justify-center min-h-[220px] gap-3">
+            <div id="anvilSlots" class="flex flex-wrap items-center justify-center gap-2 min-h-[48px]">
+              <span class="text-xs text-[#a6a29a]">下のカケラをタップして合成</span>
+            </div>
+            <button id="forgeSynthesizeBtn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 font-bold text-xs sm:text-sm hover:opacity-90 transition" data-i18n="forge_btn">語源を錬成する</button>
+            <div id="forgeResultBox" class="text-center text-xs text-cyan-200 min-h-[24px]"></div>
+          </div>
+          <div class="md:col-span-7">
+            <h3 class="text-xs font-semibold text-[#a6a29a] mb-2">利用可能な語源カケラ（Shards）</h3>
+            <div id="shardPool" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: LEXICON CODEX & ENTROPY ARENA -->
+    <section id="view-codex" class="hidden flex-col gap-4">
+      <div class="glass-panel rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-[#f4efe6]" data-i18n="codex_title">単語図鑑 ＆ 弱点特訓アリーナ</h2>
+            <p class="text-xs text-[#a6a29a] mt-0.5">収録語彙の検索・記憶保持率の確認・他社限定語彙の抽出ができます。</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="codexSearch" type="text" placeholder="Search word / meaning..." class="bg-black/40 border border-white/20 rounded-xl px-3 py-1.5 text-xs text-[#f4efe6] focus:outline-none focus:border-cyan-400" />
+            <select id="codexTierFilter" class="bg-black/40 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs text-[#f4efe6]">
+              <option value="ALL">All Tiers</option>
+              <option value="JHS_1">JHS 1</option>
+              <option value="JHS_2">JHS 2</option>
+              <option value="JHS_3">JHS 3</option>
+              <option value="HS_EC1">HS EC1</option>
+              <option value="HS_EC2_3">HS EC2/3</option>
+            </select>
+            <button id="entropyArenaBtn" class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500/30 transition" data-i18n="entropy_arena">弱点特訓へ</button>
+            <button id="openAddWordBtn" class="px-3 py-1.5 rounded-xl glass-cyan text-cyan-200 text-xs font-semibold hover:bg-cyan-500/20 transition">＋ 単語登録</button>
+          </div>
+        </div>
+        <div id="codexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[520px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ANALYTICS & MEMORY RADAR -->
+    <section id="view-analytics" class="hidden flex-col gap-4">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="glass-panel rounded-3xl p-5">
+          <h3 class="text-sm font-semibold text-cyan-300 mb-3" data-i18n="srs_forecast">今後7日間のSRS復習予測</h3>
+          <div class="relative h-64">
+            <canvas id="srsForecastChart"></canvas>
+          </div>
+        </div>
+        <div class="glass-panel rounded-3xl p-5">
+          <h3 class="text-sm font-semibold text-amber-300 mb-3" data-i18n="pos_breakdown">品詞別・熟達度バランス</h3>
+          <div class="relative h-64">
+            <canvas id="posChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ink Shop Modal -->
+  <div id="shopModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-5 border border-amber-400/30">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-editorial text-lg font-bold text-amber-300">Ink Shop · 継続保護アイテム</h3>
+        <button id="closeShopBtn" class="p-1 text-[#a6a29a] hover:text-[#f4efe6]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="bg-black/40 rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-semibold text-[#f4efe6]">Time Shield（記録保護シールド）</div>
+          <div class="text-xs text-[#a6a29a] mt-0.5">テスト期間や忙しい日に1日休んでもStreakが途切れません。</div>
+          <div class="text-xs text-cyan-300 mt-1">所持数: <span id="shieldCount">1</span></div>
+        </div>
+        <button id="buyShieldBtn" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shrink-0 hover:opacity-90">50 Coins</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Drama Modal -->
+  <div id="dramaModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-5 border border-cyan-400/30">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-editorial text-lg font-bold text-cyan-300">AI Context Immersion · 文脈ドラマ</h3>
+        <button id="closeDramaBtn" class="p-1 text-[#a6a29a] hover:text-[#f4efe6]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="bg-black/40 rounded-2xl p-4 border border-white/10 mb-3">
+        <p class="text-xs text-amber-300 font-semibold mb-1">Gatekeeper Spirit:</p>
+        <p id="dramaNpcLine" class="text-sm text-[#f4efe6] leading-relaxed">"The world is silent without meaning. Which word will you use to convince me to open the gate?"</p>
+      </div>
+      <div id="dramaChoices" class="grid grid-cols-2 gap-2"></div>
+      <p id="dramaFeedback" class="text-xs text-cyan-200 mt-3 min-h-[20px]"></p>
+    </div>
+  </div>
+
+  <!-- Add Word Modal -->
+  <div id="addWordModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-5 border border-cyan-400/30">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-editorial text-lg font-bold text-cyan-300">＋ 新しい英単語を登録</h3>
+        <button id="closeAddWordBtn" class="p-1 text-[#a6a29a] hover:text-[#f4efe6]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="flex flex-col gap-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="awLemma" type="text" placeholder="英単語 (例: resilient)" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6] focus:outline-none focus:border-cyan-400" />
+          <select id="awPos" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]">
+            <option value="noun">noun (名詞)</option>
+            <option value="verb">verb (動詞)</option>
+            <option value="adjective">adjective (形容詞)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="awIpa" type="text" placeholder="発音記号 (例: /rɪˈzɪl.i.ənt/)" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]" />
+          <select id="awTier" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]">
+            <option value="JHS_1">JHS 1 (中1)</option>
+            <option value="JHS_2">JHS 2 (中2)</option>
+            <option value="JHS_3">JHS 3 (中3)</option>
+            <option value="HS_EC1">HS EC1 (高1)</option>
+            <option value="HS_EC2_3">HS EC2/3 (高2-3)</option>
+          </select>
+        </div>
+        <input id="awJa" type="text" placeholder="日本語の意味 (例: 回復力のある、しなやかな)" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]" />
+        <input id="awEtym" type="text" placeholder="語源ヒント (例: re(再び)+sil(跳ねる))" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]" />
+        <input id="awSenEn" type="text" placeholder="英語例文 (例: Resilient spirits bloom after storms.)" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]" />
+        <input id="awSenJa" type="text" placeholder="例文和訳 (例: しなやかな精霊は嵐の後に花開く。)" class="bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-[#f4efe6]" />
+        <button id="saveNewWordBtn" class="mt-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 font-bold text-xs hover:opacity-90">図鑑とJSONに追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-LANGUAGE DICTIONARY (i18n) & MEXT 17 PUBLISHERS
+    // =========================================================================
+    const I18N = {
+      ja: {
+        tab_world: "箱庭ワールド", tab_atlas: "教科書アトラス", tab_forge: "語源錬金術",
+        tab_codex: "単語図鑑", tab_analytics: "記憶分析", daily_focus: "今日の集中:",
+        simulate_entropy: "忘却テスト", voice_btn: "音声詠唱 3x", boss_mode: "スペル戦",
+        listen: "発音", cast_spell: "詠唱", ghost_help: "昨日の自分を助ける (+30)",
+        daily_tapestry: "今日の言霊タペストリー", context_drama: "文脈ドラマ",
+        ink_guild: "墨のギルド共闘", atlas_title: "教科書完全網羅アトラス（中学6社・高校11社）",
+        atlas_sub: "文部科学省・学習指導要領の基準語数（小600〜700 / 中1,600〜1,800 / 高1,800〜2,500＝計4,000〜5,000語）に基づく設計。現在は厳選60語シードを内蔵し、JSON読込で拡張可能です。",
+        import_json: "JSON読込", export_json: "JSON書出",
+        forge_title: "語源錬金術（Etymology Alchemy Forge）",
+        forge_sub: "接頭辞・語根・接尾辞のカケラを組み合わせて新しい英単語を錬成しましょう。",
+        clear_anvil: "リセット", forge_btn: "語源を錬成する",
+        codex_title: "単語図鑑 ＆ 弱点特訓アリーナ", entropy_arena: "弱点特訓へ",
+        srs_forecast: "今後7日間のSRS復習予測", pos_breakdown: "品詞別・熟達度バランス"
+      },
+      en: {
+        tab_world: "Diorama", tab_atlas: "Textbook Atlas", tab_forge: "Etymology Forge",
+        tab_codex: "Lexicon Codex", tab_analytics: "Analytics", daily_focus: "Daily Focus:",
+        simulate_entropy: "Test Entropy", voice_btn: "Voice 3x", boss_mode: "Spell Boss",
+        listen: "Audio", cast_spell: "Cast", ghost_help: "Sync Yesterday (+30)",
+        daily_tapestry: "Daily Tapestry", context_drama: "Context Drama",
+        ink_guild: "Ink Guild Co-op", atlas_title: "MEXT Textbook Atlas (6 JHS · 11 HS Publishers)",
+        atlas_sub: "Engineered around MEXT curriculum targets (Elem 600-700 / JHS 1,600-1,800 / HS 1,800-2,500 = 4,000-5,000 words). Ships with 60 verified seed words + JSON expansion.",
+        import_json: "Import JSON", export_json: "Export JSON",
+        forge_title: "Etymology Alchemy Forge",
+        forge_sub: "Combine prefix, root, and suffix ink shards to synthesize new English words.",
+        clear_anvil: "Reset", forge_btn: "Synthesize Word",
+        codex_title: "Lexicon Codex & Entropy Arena", entropy_arena: "Entropy Arena",
+        srs_forecast: "7-Day SRS Review Forecast", pos_breakdown: "Mastery by Part of Speech"
+      },
+      ko: {
+        tab_world: "디오라마", tab_atlas: "교과서 아틀라스", tab_forge: "어원 연금술",
+        tab_codex: "단어 도감", tab_analytics: "기억 분석", daily_focus: "오늘의 집중:",
+        simulate_entropy: "망각 테스트", voice_btn: "음성 영창 3x", boss_mode: "스펠링 보스",
+        listen: "발음", cast_spell: "영창", ghost_help: "어제의 나 돕기 (+30)",
+        daily_tapestry: "오늘의 태피스트리", context_drama: "문맥 드라마",
+        ink_guild: "먹물 길드 협동", atlas_title: "일본 중·고교 17개 출판사 교과서 아틀라스",
+        atlas_sub: "문부과학성 기준(초 600-700 / 중 1,600-1,800 / 고 1,800-2,500) 기반 설계. 검증된 60단어 시드 내장 및 JSON 확장 지원.",
+        import_json: "JSON 불러오기", export_json: "JSON 내보내기",
+        forge_title: "어원 연금술 대장간",
+        forge_sub: "접두사, 어근, 접미사 조각을 조합하여 새로운 영단어를 연성하세요.",
+        clear_anvil: "초기화", forge_btn: "단어 연성",
+        codex_title: "단어 도감 & 약점 아레나", entropy_arena: "약점 특훈",
+        srs_forecast: "향후 7일 SRS 복습 예측", pos_breakdown: "품사별 숙련도"
+      },
+      es: {
+        tab_world: "Diorama", tab_atlas: "Atlas Escolar", tab_forge: "Forja Etimológica",
+        tab_codex: "Códice Léxico", tab_analytics: "Analítica", daily_focus: "Enfoque Diario:",
+        simulate_entropy: "Probar Entropía", voice_btn: "Voz 3x", boss_mode: "Jefe Ortográfico",
+        listen: "Audio", cast_spell: "Lanzar", ghost_help: "Ayudar Ayer (+30)",
+        daily_tapestry: "Tapiz Diario", context_drama: "Drama Contextual",
+        ink_guild: "Gremio de Tinta", atlas_title: "Atlas de Editoriales Japonesas (6 Sec · 11 Prep)",
+        atlas_sub: "Basado en el currículo MEXT (4,000-5,000 palabras). Incluye 60 palabras verificadas y expansión JSON.",
+        import_json: "Importar JSON", export_json: "Exportar JSON",
+        forge_title: "Forja de Alquimia Etimológica",
+        forge_sub: "Combina fragmentos de prefijos, raíces y sufijos para sintetizar palabras.",
+        clear_anvil: "Reiniciar", forge_btn: "Sintetizar",
+        codex_title: "Códice Léxico y Arena de Entropía", entropy_arena: "Arena Entropía",
+        srs_forecast: "Pronóstico SRS de 7 Días", pos_breakdown: "Dominio por Categoría"
+      }
+    };
+
+    const JHS_PUBLISHERS = [
+      { id: "tokyo_shoseki", name: "東京書籍", series: "NEW HORIZON" },
+      { id: "kairyudo", name: "開隆堂出版", series: "SUNSHINE" },
+      { id: "sanseido", name: "三省堂", series: "NEW CROWN" },
+      { id: "kyoiku_shuppan", name: "教育出版", series: "ONE WORLD" },
+      { id: "mitsumura", name: "光村図書出版", series: "HERE WE GO!" },
+      { id: "keirinkan", name: "新興出版社啓林館", series: "BLUE SKY" }
+    ];
+
+    const HS_PUBLISHERS = [
+      { id: "tokyo_shoseki", name: "東京書籍", series: "Power On / All Aboard!" },
+      { id: "kairyudo", name: "開隆堂出版", series: "APPLAUSE" },
+      { id: "sanseido", name: "三省堂", series: "CROWN / MY WAY" },
+      { id: "taishukan", name: "大修館書店", series: "Crossroads / PANORAMA" },
+      { id: "keirinkan", name: "新興出版社啓林館", series: "LANDMARK / ELEMENT" },
+      { id: "suken", name: "数研出版", series: "BLUE MARBLE / BIG DIPPER" },
+      { id: "bun_eido", name: "文英堂", series: "Grove" },
+      { id: "zoshindo", name: "増進堂", series: "FLEX" },
+      { id: "daiichi", name: "第一学習社", series: "CREATIVE / Vivid" },
+      { id: "kirihara", name: "桐原書店", series: "Heartening" },
+      { id: "iizuna", name: "いいずな書店", series: "New Rays" }
+    ];
+
+    // =========================================================================
+    // 2. VERIFIED 60-WORD CURRICULUM CORPUS (12 PER TIER)
+    // =========================================================================
+    const mkWord = (id, lemma, pos, ipa, cefr, tier, ja, en, ko, es, vfx, etym, senEn, senJa, pubs) => ({
+      word_id: id, lemma, pos, ipa, cefr, tier,
+      meanings: { ja, en, ko, es },
+      semantic_effect: { visual_vfx: vfx },
+      etymology_parts: etym,
+      context_sentences: [{ en: senEn, ja: senJa, ko: senJa, es: senEn }],
+      publishers: pubs
+    });
+
+    let WORDS = [
+      // Tier 1: JHS 1 (12 words)
+      mkWord("w01","lantern","noun","/ˈlæn.tən/","A2","JHS_1","提灯・ランタン","portable lamp","등불","farol","light","光を囲う灯り","She lit a golden lantern in the dark village.","彼女は暗い村で金色のランタンを灯した。",["tokyo_shoseki","kyoiku_shuppan","keirinkan"]),
+      mkWord("w02","breeze","noun","/briːz/","A2","JHS_1","そよ風","gentle wind","산들바람","brisa","wind","柔らかな風","A cool breeze moved the ink leaves.","涼しいそよ風が墨の葉を揺らした。",["tokyo_shoseki","kairyudo","sanseido","mitsumura"]),
+      mkWord("w03","bridge","noun","/brɪdʒ/","A1","JHS_1","橋・架け橋","structure over a gap","다리","puente","bridge","渡す構造物","A glowing bridge connected the two islands.","光る橋が2つの島を繋いだ。",["tokyo_shoseki","kairyudo","sanseido","kyoiku_shuppan","mitsumura","keirinkan"]),
+      mkWord("w04","discover","verb","/dɪˈskʌv.ər/","A2","JHS_1","発見する","find for the first time","발견하다","descubrir","reveal","dis(外す)+cover(覆う)","We will discover a hidden shrine.","私たちは隠された社を発見するだろう。",["tokyo_shoseki","kairyudo","sanseido","mitsumura"]),
+      mkWord("w05","protect","verb","/prəˈtekt/","A2","JHS_1","守る・保護する","keep safe","보호하다","proteger","shield","pro(前で)+tect(覆う)","The barrier can protect the forest.","結界は森を守ることができる。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w06","whisper","verb","/ˈwɪs.pər/","A2","JHS_1","ささやく","speak softly","속삭이다","susurrar","ripple","息の擬音語","The spirit began to whisper a secret.","精霊は秘密をささやき始めた。",["kairyudo","kyoiku_shuppan","mitsumura"]),
+      mkWord("w07","journey","noun","/ˈdʒɜː.ni/","A2","JHS_1","旅・道のり","travel from place to place","여행","viaje","trail","jour(1日)","Our journey across the world begins today.","世界を巡る私たちの旅が今日始まる。",["tokyo_shoseki","kairyudo","sanseido"]),
+      mkWord("w08","gather","verb","/ˈɡæð.ər/","A2","JHS_1","集める","bring together","모으다","reunir","vortex","一つにまとめる","Let us gather light shards before sunset.","日没前に光のカケラを集めよう。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w09","spark","noun","/spɑːk/","A2","JHS_1","火花・ひらめき","small fiery particle","불꽃","chispa","spark","弾ける光","One tiny spark awakened the sleeping tower.","小さな火花が眠っていた塔を目覚めさせた。",["kairyudo","kyoiku_shuppan","mitsumura"]),
+      mkWord("w10","harmony","noun","/ˈhɑː.mə.ni/","B1","JHS_1","調和・和音","peaceful agreement","조화","armonía","bloom","harm(結び合わせる)","Color and sound returned in harmony.","色彩と音が調和とともに戻ってきた。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w11","create","verb","/kriˈeɪt/","A2","JHS_1","創造する","make something new","창조하다","crear","bloom","cre(生み出す)","Words can create a vibrant landscape.","言葉は鮮やかな風景を創造できる。",["tokyo_shoseki","kairyudo","mitsumura"]),
+      mkWord("w12","memory","noun","/ˈmem.ər.i/","A2","JHS_1","記憶・思い出","ability to remember","기억","memoria","light","memor(心に留める)","Every glowing node holds a clear memory.","光るノードのすべてが澄んだ記憶を宿す。",["tokyo_shoseki","sanseido","kyoiku_shuppan"]),
+
+      // Tier 2: JHS 2 (12 words)
+      mkWord("w13","leap","verb","/liːp/","B1","JHS_2","跳躍する","jump high or far","도약하다","saltar","jump","大きく跳ぶ","NOAH can leap across the broken chasm.","ノアは崩れた谷間を飛び越えられる。",["tokyo_shoseki","kairyudo","sanseido"]),
+      mkWord("w14","hesitate","verb","/ˈhez.ɪ.teɪt/","B1","JHS_2","ためらう","pause before acting","망설이다","dudar","freeze","hesit(立ち止まる)","The shadow beast began to hesitate.","影の獣はためらい始めた。",["sanseido","kyoiku_shuppan","keirinkan"]),
+      mkWord("w15","improve","verb","/ɪmˈpruːv/","A2","JHS_2","向上させる","make better","향상시키다","mejorar","upgrade","im(中へ)+prove(良くする)","Daily practice will improve your power.","毎日の練習があなたの力を高める。",["tokyo_shoseki","kairyudo","sanseido","mitsumura"]),
+      mkWord("w16","tradition","noun","/trəˈdɪʃ.ən/","B1","JHS_2","伝統","custom passed down","전통","tradición","scroll","tra(越えて)+dit(渡す)","This shrine preserves an old tradition.","この社は古い伝統を守り伝えている。",["tokyo_shoseki","kairyudo","mitsumura"]),
+      mkWord("w17","volunteer","noun","/ˌvɒl.ənˈtɪər/","A2","JHS_2","ボランティア","person offering help","자원봉사자","voluntario","ally","vol(意志)+eer(人)","A kind volunteer helped rebuild the gate.","親切なボランティアが門の再建を助けた。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w18","explore","verb","/ɪkˈsplɔːr/","A2","JHS_2","探検する","travel to learn","탐험하다","explorar","radar","ex(外へ)+plore(求める)","Tap the ridge to explore the valley.","尾根をタップして谷を探検しよう。",["tokyo_shoseki","kyoiku_shuppan","keirinkan"]),
+      mkWord("w19","balance","noun","/ˈbæl.əns/","B1","JHS_2","均衡・バランス","even distribution","균형","equilibrio","balance","bi(2)+lance(天秤)","Keep your balance on the floating stones.","浮かぶ石の上でバランスを保とう。",["kairyudo","sanseido","mitsumura"]),
+      mkWord("w20","reflect","verb","/rɪˈflekt/","B1","JHS_2","反射する・熟考する","throw back light","반사하다","reflejar","prism","re(後ろへ)+flect(曲げる)","The still water will reflect starlight.","静かな水面が星の光を反射するだろう。",["tokyo_shoseki","kyoiku_shuppan","keirinkan"]),
+      mkWord("w21","courage","noun","/ˈkʌr.ɪdʒ/","B1","JHS_2","勇気","ability to face fear","용기","valentía","flare","cour(心)","With courage, a droplet can face giants.","勇気があれば小さな雫も巨人に挑める。",["tokyo_shoseki","kairyudo","mitsumura"]),
+      mkWord("w22","connect","verb","/kəˈnekt/","A2","JHS_2","つなぐ","join together","연결하다","conectar","link","con(共に)+nect(結ぶ)","Connect the two broken circuits.","2つの切れた回路を繋ごう。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w23","respond","verb","/rɪˈspɒnd/","B1","JHS_2","応答する","reply or react","응답하다","responder","ripple","re(再び)+spond(約束)","The tower began to respond to your voice.","塔があなたの声に応答し始めた。",["kairyudo","kyoiku_shuppan","mitsumura"]),
+      mkWord("w24","imagine","verb","/ɪˈmædʒ.ɪn/","A2","JHS_2","想像する","form a mental image","상상하다","imaginar","bloom","image(像)","Imagine a world painted by your words.","言葉で描かれる世界を想像してみよう。",["tokyo_shoseki","kairyudo","sanseido"]),
+
+      // Tier 3: JHS 3 (12 words)
+      mkWord("w25","sustainable","adjective","/səˈsteɪ.nə.bəl/","B2","JHS_3","持続可能な","able to continue safely","지속 가능한","sostenible","shield","sus+tain(保つ)+able","They built a sustainable energy core.","彼らは持続可能なエネルギー核を築いた。",["tokyo_shoseki","kairyudo","sanseido","keirinkan"]),
+      mkWord("w26","transparent","adjective","/trænsˈpær.ənt/","B2","JHS_3","透明な","allowing light through","투명한","transparente","phase","trans(向こう)+par(現れる)","The stone wall turned transparent.","石壁が透明になり通路が現れた。",["sanseido","keirinkan"]),
+      mkWord("w27","independent","adjective","/ˌɪn.dɪˈpen.dənt/","B1","JHS_3","自立した","not relying on others","독립적인","independiente","orbit","in(否定)+de+pend(頼る)","Each tower became independent.","それぞれの塔が自立した。",["tokyo_shoseki","kairyudo","kyoiku_shuppan"]),
+      mkWord("w28","recognize","verb","/ˈrek.əɡ.naɪz/","B1","JHS_3","認識する・見分ける","identify patterns","인식하다","reconocer","radar","re(再び)+cogn(知る)","NOAH can recognize hidden enemy patterns.","ノアは隠された敵のパターンを見抜ける。",["tokyo_shoseki","sanseido","mitsumura"]),
+      mkWord("w29","influence","noun","/ˈɪn.flu.əns/","B2","JHS_3","影響・影響力","power to affect","영향력","influencia","wave","in(中)+flu(流れる)","A single word has a wide influence.","たった一つの言葉が広い影響力を持つ。",["tokyo_shoseki","kairyudo","kyoiku_shuppan"]),
+      mkWord("w30","encourage","verb","/ɪnˈkʌr.ɪdʒ/","B1","JHS_3","励ます","give confidence","격려하다","animar","heal","en(する)+courage(勇気)","Your voice can encourage the ghost.","あなたの声はゴーストを励ませる。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w31","responsible","adjective","/rɪˈspɒn.sə.bəl/","B1","JHS_3","責任がある","having a duty","책임감 있는","responsable","seal","re+spond(答える)","Guardians are responsible for the tower.","守護者は塔を守る責任を担う。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w32","achieve","verb","/əˈtʃiːv/","B1","JHS_3","達成する","reach a goal","성취하다","lograr","crown","a(へ)+chief(頂点)","We can achieve harmony together.","私たちは共に調和を達成できる。",["tokyo_shoseki","kairyudo","mitsumura"]),
+      mkWord("w33","preserve","verb","/prɪˈzɜːv/","B2","JHS_3","保存する","keep in original state","보존하다","preservar","amber","pre(前)+serve(守る)","Preserve the tapestry forever.","タペストリーを永遠に保存しよう。",["kairyudo","kyoiku_shuppan","mitsumura"]),
+      mkWord("w34","transform","verb","/trænsˈfɔːm/","B2","JHS_3","一変させる","change form completely","변형시키다","transformar","morph","trans(越えて)+form(形)","Words transform the void into art.","言葉が虚無を芸術へと一変させる。",["tokyo_shoseki","sanseido","keirinkan"]),
+      mkWord("w35","environment","noun","/ɪnˈvaɪ.rən.mənt/","B1","JHS_3","環境","natural world around us","환경","medio ambiente","bloom","en(囲む)+viron(輪)","Protect the fragile ink environment.","繊細な墨の環境を守り抜こう。",["tokyo_shoseki","kairyudo","sanseido","mitsumura"]),
+      mkWord("w36","communicate","verb","/kəˈmjuː.nɪ.keɪt/","B1","JHS_3","意思疎通する","share information","소통하다","comunicar","link","com(共に)+mun(共有)","Learn to communicate across borders.","国境を越えて意思疎通する方法を学ぼう。",["tokyo_shoseki","sanseido","keirinkan"]),
+
+      // Tier 4: HS EC1 (12 words)
+      mkWord("w37","innovative","adjective","/ˈɪn.ə.veɪ.tɪv/","B2","HS_EC1","革新的な","featuring new ideas","혁신적인","innovador","gear","in(中)+nov(新しい)+ative","They proposed an innovative design.","彼らは革新的な設計を提案した。",["suken","keirinkan","tokyo_shoseki","kirihara"]),
+      mkWord("w38","perspective","noun","/pəˈspek.tɪv/","B2","HS_EC1","視点・見方","way of viewing","관점","perspectiva","shift","per(通して)+spect(見る)","Changing perspective reveals a doorway.","視点を変えると隠れた扉が見える。",["tokyo_shoseki","taishukan","suken","daiichi"]),
+      mkWord("w39","significant","adjective","/sɪɡˈnɪf.ɪ.kənt/","B2","HS_EC1","重要な・意義深い","great or important","중요한","significativo","beam","sign(印)+fic(作る)","Every step creates a significant shift.","一歩一歩が重要な変化を生む。",["tokyo_shoseki","sanseido","suken","kirihara","iizuna"]),
+      mkWord("w40","contribute","verb","/kənˈtrɪb.juːt/","B2","HS_EC1","貢献する","help achieve a result","기여하다","contribuir","stream","con(共に)+tribute(与える)","Your words contribute to the guild.","あなたの言葉がギルドに貢献する。",["tokyo_shoseki","sanseido","keirinkan","suken"]),
+      mkWord("w41","establish","verb","/ɪˈstæb.lɪʃ/","B2","HS_EC1","確立する・設立する","set up permanently","확립하다","establecer","pillar","e(外)+stabl(立つ)","Establish a sanctuary of words.","言葉の聖域を確立しよう。",["taishukan","suken","daiichi","iizuna"]),
+      mkWord("w42","phenomenon","noun","/fɪˈnɒm.ɪ.nən/","B2","HS_EC1","現象","observed event","현상","fenómeno","aurora","phen(光り現れる)","The glowing ink rain is a phenomenon.","光るインクの雨は珍しい現象だ。",["tokyo_shoseki","keirinkan","suken","kirihara"]),
+      mkWord("w43","efficient","adjective","/ɪˈfɪʃ.ənt/","B2","HS_EC1","効率的な","maximum output, low waste","효율적인","eficiente","orbit","ef(外)+fic(作る)","SRS is the most efficient memory path.","間隔反復は最も効率的な記憶法だ。",["kairyudo","sanseido","bun_eido","zoshindo"]),
+      mkWord("w44","adapt","verb","/əˈdæpt/","B2","HS_EC1","適応する","adjust to new conditions","적응하다","adaptar","morph","ad(へ)+apt(合う)","NOAH can adapt to any biome.","ノアはどんな環境にも適応できる。",["tokyo_shoseki","taishukan","keirinkan","daiichi"]),
+      mkWord("w45","diversity","noun","/daɪˈvɜː.sə.ti/","B2","HS_EC1","多様性","many different forms","다양성","diversidad","prism","di(離れて)+vers(向く)","Diversity brings richness to the world.","多様性が世界に豊かさをもたらす。",["tokyo_shoseki","sanseido","taishukan","suken","kirihara"]),
+      mkWord("w46","empathy","noun","/ˈem.pə.θi/","B2","HS_EC1","共感","understanding feelings","공감","empatía","heal","em(中)+path(感じる)","Empathy turned the guardian into an ally.","共感が守護者を味方へと変えた。",["sanseido","taishukan","suken","iizuna"]),
+      mkWord("w47","persuade","verb","/pəˈsweɪd/","B2","HS_EC1","説得する","convince someone","설득하다","persuadir","link","per(完全に)+suade(勧める)","Use logic to persuade the gatekeeper.","論理を使って門番を説得しよう。",["tokyo_shoseki","kairyudo","daiichi","kirihara"]),
+      mkWord("w48","analyze","verb","/ˈæn.əl.aɪz/","B2","HS_EC1","分析する","examine in detail","분석하다","analizar","radar","ana(上へ)+lyze(解く)","Analyze the root before you cast.","詠唱する前に語源を分析しよう。",["suken","keirinkan","taishukan"]),
+
+      // Tier 5: HS EC2/3 Advanced (12 words)
+      mkWord("w49","inevitable","adjective","/ɪnˈev.ɪ.tə.bəl/","C1","HS_EC2_3","避けられない・必然の","unavoidable","피할 수 없는","inevitable","lock","in(否定)+e+vit(避ける)","Victory is inevitable with sharp memory.","記憶が鋭ければ勝利は必然だ。",["tokyo_shoseki","suken","keirinkan","kirihara"]),
+      mkWord("w50","fundamental","adjective","/ˌfʌn.dəˈmen.təl/","B2","HS_EC2_3","根本的な","forming a core base","근본적인","fundamental","pillar","fund(底)+mental","Vocabulary is a fundamental pillar.","語彙は表現の根本的な柱である。",["taishukan","suken","daiichi","iizuna"]),
+      mkWord("w51","sophisticated","adjective","/səˈfɪs.tɪ.keɪ.tɪd/","C1","HS_EC2_3","洗練された・精巧な","highly refined","정교한","sofisticado","halo","soph(知恵)","A sophisticated lock opened the gate.","精巧な錠前が門を開いた。",["sanseido","keirinkan","suken","kirihara"]),
+      mkWord("w52","controversial","adjective","/ˌkɒn.trəˈvɜː.ʃəl/","B2","HS_EC2_3","議論を呼ぶ","causing debate","논란이 많은","polémico","clash","contro(反対)+vers(向く)","They debated a controversial rule.","彼らは議論を呼ぶ規則を討論した。",["tokyo_shoseki","taishukan","bun_eido","zoshindo"]),
+      mkWord("w53","comprehensive","adjective","/ˌkɒm.prɪˈhen.sɪv/","C1","HS_EC2_3","包括的な・網羅的な","including all elements","포괄적인","integral","bloom","com(完全に)+prehend(掴む)","A comprehensive atlas of all textbooks.","全教科書の包括的なアトラス。",["suken","keirinkan","daiichi","kirihara"]),
+      mkWord("w54","implement","verb","/ˈɪm.plɪ.ment/","B2","HS_EC2_3","実行する・実装する","put into action","실행하다","implementar","gear","im(中)+ple(満たす)","Implement your plan on the island.","島で計画を実行に移そう。",["kairyudo","sanseido","suken","iizuna"]),
+      mkWord("w55","consequence","noun","/ˈkɒn.sɪ.kwəns/","B2","HS_EC2_3","結果・重大性","effect of an action","결과","consecuencia","wave","con(共に)+sequ(続く)","Every word triggers a consequence.","すべての言葉が結果を引き起こす。",["tokyo_shoseki","taishukan","keirinkan","kirihara"]),
+      mkWord("w56","substantial","adjective","/səbˈstæn.ʃəl/","C1","HS_EC2_3","実質的な・かなりの","of great worth or size","상당한","sustancial","beam","sub(下)+stant(立つ)","Voice resonance dealt substantial impact.","音声詠唱がかなりの衝撃を与えた。",["suken","daiichi","kirihara","iizuna"]),
+      mkWord("w57","demonstrate","verb","/ˈdem.ən.streɪt/","B2","HS_EC2_3","実証する・実演する","clearly show truth","입증하다","demostrar","prism","de(完全に)+monstr(示す)","Demonstrate mastery in the final trial.","最終試練で熟達を実証しよう。",["tokyo_shoseki","kairyudo","sanseido","taishukan"]),
+      mkWord("w58","authentic","adjective","/ɔːˈθen.tɪk/","C1","HS_EC2_3","本物の・真正の","genuine and real","진정한","auténtico","crown","auto(自ら)+hent(成す)","Your authentic voice restored the world.","あなたの本物の声が世界を蘇らせた。",["taishukan","suken","keirinkan","kirihara","iizuna"]),
+      mkWord("w59","hypothesis","noun","/haɪˈpɒθ.ə.sɪs/","C1","HS_EC2_3","仮説","proposed explanation","가설","hipótesis","radar","hypo(下)+thesis(置く)","Test your hypothesis in the observatory.","天文台であなたの仮説を検証しよう。",["suken","keirinkan","kirihara"]),
+      mkWord("w60","synthesis","noun","/ˈsɪn.θə.sɪs/","C1","HS_EC2_3","統合・合成","combining into a whole","통합","síntesis","aurora","syn(共に)+thesis(置く)","Etymology synthesis unlocks rare powers.","語源の統合が稀少な力を解放する。",["suken","daiichi","iizuna"])
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      lang: "ja",
+      publisherLevel: "JHS",
+      publisherId: "tokyo_shoseki",
+      activeTier: "ALL",
+      streak: 1,
+      coins: 120,
+      shields: 1,
+      dailyCount: 0,
+      guildBossHp: 2400,
+      muted: false,
+      bossMode: false,
+      voiceMode: false,
+      etymologyBuff: false,
+      ghostActive: true,
+      posCounts: { verb: 0, adjective: 0, noun: 0 },
+      srs: {}, // word_id -> { retention: 0..100, reps: 0, unlocked: bool }
+      todayWords: [],
+      selectedShardIds: [],
+      forgedWords: []
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      const saved = localStorage.getItem("semantica_state_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = Object.assign({}, DEFAULT_STATE, parsed);
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("semantica_state_v1", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL WEB AUDIO ENGINE
+    // =========================================================================
+    let audioCtx = null;
+    function ensureAudio() {
+      if (state.muted) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playChime(freq = 523.25, type = "sine", dur = 0.25) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    }
+
+    function playSuccessSound() {
+      playChime(523.25, "sine", 0.22);
+      setTimeout(() => playChime(659.25, "sine", 0.24), 80);
+      setTimeout(() => playChime(783.99, "triangle", 0.35), 160);
+    }
+
+    function playErrorSound() {
+      playChime(196.0, "sawtooth", 0.18);
+    }
+
+    function speakWord(text) {
+      if (!text || text === "???") return;
+      if (state.muted) {
+        showToast("ミュート中です（右上の音量アイコンで解除）", "rose");
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        playChime(587.33, "sine", 0.15);
+        showToast("このブラウザは音声合成に非対応です", "rose");
+        return;
+      }
+      try {
+        ensureAudio();
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.90;
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.startsWith("en-"));
+        if (enVoice) u.voice = enVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. ENCOUNTER ENGINE (SEMANTIC ACTION PUZZLES)
+    // =========================================================================
+    const ENCOUNTERS = [
+      { targetWord: "lantern", prompt: { ja: "漆黒の無音世界。まず足元の暗い街灯に光を灯して世界を呼び覚まそう。", en: "A silent monochrome void. Ignite the unlit lantern to awaken the world.", ko: "칠흑 같은 무음의 세계. 어두운 등불에 빛을 밝혀 세상을 깨우세요.", es: "Un vacío silencioso. Enciende el farol apagado para despertar el mundo." }, obstacle: "darkness" },
+      { targetWord: "bridge", prompt: { ja: "浮島の間が深い谷で分断されている。向こう岸へ渡る構造物を出現させよう！", en: "A deep chasm splits the floating islands. Materialize a path across!", ko: "섬 사이가 깊은 협곡으로 나뉘어 있습니다. 건너갈 수 있는 다리를 만드세요!", es: "Un abismo divide las islas. ¡Materializa un camino para cruzar!" }, obstacle: "chasm" },
+      { targetWord: "leap", prompt: { ja: "崩れた石段が目の前に！大きく跳躍して飛び越える単語を場に投げよう。", en: "Broken stone steps ahead! Throw the word that lets NOAH jump over.", ko: "무너진 돌계단! 크게 도약하여 뛰어넘을 단어를 던지세요.", es: "¡Escalones rotos! Lanza la palabra que permite a NOAH saltar." }, obstacle: "chasm" },
+      { targetWord: "hesitate", prompt: { ja: "影の獣が突進してくる！敵の動きをその場で迷わせて足止めしよう。", en: "A shadow beast charges! Cast a word to make it pause in confusion.", ko: "그림자 짐승이 돌진합니다! 적이 망설이며 멈추게 만드세요.", es: "¡Una bestia carga! Haz que dude para detenerla." }, obstacle: "beast" },
+      { targetWord: "transparent", prompt: { ja: "堅牢な石壁が隠し通路を塞いでいる。壁を透き通らせて先へ進もう！", en: "A solid wall blocks the secret stairs. Turn the barrier see-through!", ko: "단단한 돌벽이 비밀 통로를 막고 있습니다. 벽을 투명하게 만드세요!", es: "Un muro bloquea el paso. ¡Vuelve transparente la barrera!" }, obstacle: "wall" },
+      { targetWord: "breeze", prompt: { ja: "止まった風車と乾いた森。柔らかな風を起こして木々を揺らそう。", en: "A still windmill and silent trees. Summon a gentle wind to stir the leaves.", ko: "멈춘 풍차와 고요한 숲. 부드러운 산들바람을 일으키세요.", es: "Un molino detenido. Invoca un viento suave para mover los árboles." }, obstacle: "windmill" },
+      { targetWord: "protect", prompt: { ja: "忘却の霧が森を侵食しようとしている。光の結界を張って守り抜け！", en: "Entropy fog approaches the forest. Raise a glowing ward to keep it safe!", ko: "망각의 안개가 숲을 덮칩니다. 결계를 쳐서 보호하세요!", es: "La niebla se acerca. ¡Levanta un escudo para proteger el bosque!" }, obstacle: "fog" },
+      { targetWord: "innovative", prompt: { ja: "高層タワーの歯車が錆びている。斬新な発想で機械を再起動せよ！", en: "The modern tower's gears are stalled. Ignite an inventive breakthrough!", ko: "현대 타워의 톱니바퀴가 멈췄습니다. 혁신적인 발상으로 재가동하세요!", es: "Los engranajes se detuvieron. ¡Activa un avance innovador!" }, obstacle: "tower" },
+      { targetWord: "perspective", prompt: { ja: "迷宮の扉が見当たらない。視点を90度変えて隠された入口を見つけよう！", en: "No doorway in sight. Shift your viewpoint to reveal the hidden entrance!", ko: "미로의 문이 보이지 않습니다. 관점을 바꾸어 숨겨진 입구를 찾으세요!", es: "No hay puerta visible. ¡Cambia tu perspectiva para revelarla!" }, obstacle: "maze" },
+      { targetWord: "empathy", prompt: { ja: "星幽の守護者が悲しみに閉ざされている。心に寄り添う言葉で味方に変えよう。", en: "The Astral Guardian is locked in sorrow. Pacify it by understanding its feelings.", ko: "수호자가 슬픔에 잠겨 있습니다. 공감의 단어로 아군으로 만드세요.", es: "El Guardián está triste. Pacifícalo comprendiendo sus sentimientos." }, obstacle: "guardian" }
+    ];
+
+    let currentEncounter = null;
+    let currentHand = [];
+    let colorWaves = [];
+    let dioramaObjects = [];
+    let particles = [];
+    let noahPos = { x: 0.5, y: 0.55, tx: 0.5, ty: 0.55, mood: 0 };
+    let ghostPos = { x: 0.25, y: 0.62, angle: 0 };
+
+    function getFilteredWords() {
+      if (state.activeTier === "ALL") return WORDS;
+      return WORDS.filter(w => w.tier === state.activeTier);
+    }
+
+    function pickNextEncounter() {
+      const pool = getFilteredWords();
+      // Check if user wants an encounter matching pool
+      const matchingEncounters = ENCOUNTERS.filter(e => pool.some(w => w.lemma === e.targetWord));
+      let targetWordObj;
+      let promptText;
+      let obstacle = "crystal";
+
+      // Prioritize weathered words (<70% retention)
+      const weathered = pool.filter(w => state.srs[w.word_id] && state.srs[w.word_id].retention < 70);
+      if (weathered.length > 0) {
+        targetWordObj = weathered[0];
+        promptText = {
+          ja: `【忘却の風化発生】「${targetWordObj.meanings.ja}」が色褪せています！正しい言葉を唱えて修復しよう。`,
+          en: `[Entropy Alert] "${targetWordObj.meanings.en}" is fading! Cast the right word to restore it.`,
+          ko: `[망각의 풍화] "${targetWordObj.meanings.ko}"이(가) 바래고 있습니다! 단어를 영창해 복구하세요.`,
+          es: `[Entropía] "${targetWordObj.meanings.es}" se desvanece. ¡Restáuralo!`
+        };
+        obstacle = "entropy";
+      } else if (matchingEncounters.length > 0 && Math.random() < 0.65) {
+        const enc = matchingEncounters[Math.floor(Math.random() * matchingEncounters.length)];
+        targetWordObj = WORDS.find(w => w.lemma === enc.targetWord);
+        promptText = enc.prompt;
+        obstacle = enc.obstacle;
+      } else {
+        targetWordObj = pool[Math.floor(Math.random() * pool.length)];
+        promptText = {
+          ja: `目の前の結晶を共鳴させよう：「${targetWordObj.meanings.ja}」を意味する言霊を場へ放て！`,
+          en: `Resonate the crystal: Cast the word meaning "${targetWordObj.meanings.en}"!`,
+          ko: `결정을 공명시키세요: "${targetWordObj.meanings.ko}"을(를) 뜻하는 단어를 선택하세요!`,
+          es: `Haz resonar el cristal: ¡Lanza la palabra que significa "${targetWordObj.meanings.es}"!`
+        };
+      }
+
+      currentEncounter = { targetWordObj, promptText, obstacle };
+
+      // Build 4-card hand
+      const distractors = WORDS.filter(w => w.word_id !== targetWordObj.word_id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      currentHand = [targetWordObj, ...distractors].sort(() => Math.random() - 0.5);
+
+      renderEncounterUI();
+      updateInspector(targetWordObj, true);
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING & INTERACTIONS
+    // =========================================================================
+    function showToast(msg, tone = "cyan") {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      const border = tone === "gold" ? "border-amber-400/60 text-amber-200" : tone === "rose" ? "border-rose-400/60 text-rose-200" : "border-cyan-400/60 text-cyan-200";
+      el.className = `glass-panel px-4 py-2 rounded-full text-xs font-semibold border ${border} shadow-xl transition-all duration-300`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 300); }, 2300);
+    }
+
+    function applyI18n() {
+      const dict = I18N[state.lang] || I18N.ja;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      if (currentEncounter) renderEncounterUI();
+      renderPublishers();
+      renderCodex();
+    }
+
+    function renderEncounterUI() {
+      if (!currentEncounter) return;
+      const { targetWordObj, promptText, obstacle } = currentEncounter;
+      document.getElementById("encounterPromptText").textContent = promptText[state.lang] || promptText.ja;
+      document.getElementById("noahHintText").textContent = state.etymologyBuff
+        ? `NOAH Insight: ${targetWordObj.etymology_parts}`
+        : `NOAH: ${targetWordObj.pos.toUpperCase()} · ${targetWordObj.cefr}`;
+
+      const badge = document.getElementById("encounterTypeBadge");
+      badge.textContent = obstacle === "entropy" ? "ENTROPY RESTORE" : state.bossMode ? "SPELL BOSS" : "SEMANTIC ACTION";
+
+      // Boss spelling box toggle
+      const bossBox = document.getElementById("bossSpellingBox");
+      const handBox = document.getElementById("cardHandContainer");
+      if (state.bossMode) {
+        bossBox.classList.remove("hidden");
+        handBox.classList.add("hidden");
+        document.getElementById("bossMeaningPrompt").textContent = `${targetWordObj.meanings[state.lang] || targetWordObj.meanings.ja} (${targetWordObj.pos})`;
+      } else {
+        bossBox.classList.add("hidden");
+        handBox.classList.remove("hidden");
+        handBox.innerHTML = "";
+        currentHand.forEach(w => {
+          const btn = document.createElement("button");
+          btn.className = "word-card glass-panel rounded-2xl p-3 text-left flex flex-col justify-between gap-1.5 border border-white/15 hover:border-cyan-400/60";
+          btn.draggable = true;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-editorial font-bold text-base text-[#f4efe6]">${w.lemma}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-cyan-300">${w.pos}</span>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] text-[#a6a29a] truncate">${w.ipa}</span>
+              <span class="card-speak-btn p-1 rounded-full bg-white/5 hover:bg-cyan-500/20 text-cyan-300" title="発音を聞く">🔊</span>
+            </div>
+          `;
+          btn.querySelector(".card-speak-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            speakWord(w.lemma);
+          });
+          btn.addEventListener("click", () => handleWordCast(w));
+          btn.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text/plain", w.word_id);
+          });
+          handBox.appendChild(btn);
+        });
+      }
+    }
+
+    function handleWordCast(wordObj, xpMultiplier = 1) {
+      if (!currentEncounter) return;
+      const isCorrect = wordObj.word_id === currentEncounter.targetWordObj.word_id;
+      updateInspector(wordObj);
+
+      if (isCorrect) {
+        playSuccessSound();
+        speakWord(wordObj.lemma);
+        // Update SRS
+        const prev = state.srs[wordObj.word_id] || { retention: 50, reps: 0, unlocked: false };
+        state.srs[wordObj.word_id] = {
+          retention: 100,
+          reps: prev.reps + 1,
+          unlocked: true
+        };
+        if (!prev.unlocked) {
+          state.posCounts[wordObj.pos] = (state.posCounts[wordObj.pos] || 0) + 1;
+        }
+        if (!state.todayWords.includes(wordObj.lemma)) {
+          state.todayWords.push(wordObj.lemma);
+        }
+        state.dailyCount = Math.min(10, state.dailyCount + 1);
+        state.coins += 10 * xpMultiplier;
+        state.guildBossHp = Math.max(0, state.guildBossHp - 45 * xpMultiplier);
+
+        // Trigger visual color wave on diorama
+        colorWaves.push({ x: 0.5, y: 0.5, r: 10, maxR: 520, alpha: 0.9, color: xpMultiplier > 1 ? "#ffd54f" : "#00e5ff" });
+        noahPos.mood = 1;
+        setTimeout(() => { noahPos.mood = 0; }, 1200);
+
+        showToast(`✨ ${wordObj.lemma} 発動！ (+${10 * xpMultiplier} Coins)`, xpMultiplier > 1 ? "gold" : "cyan");
+        updateTopMetrics();
+        renderTapestry();
+        saveState();
+        setTimeout(pickNextEncounter, 750);
+      } else {
+        playErrorSound();
+        noahPos.mood = -1;
+        setTimeout(() => { noahPos.mood = 0; }, 900);
+        showToast(`NOAH: Hint → ${currentEncounter.targetWordObj.etymology_parts}`, "rose");
+      }
+    }
+
+    let activeInspectedWord = null;
+    function updateInspector(w, masked = false) {
+      activeInspectedWord = w;
+      document.getElementById("inspLemma").textContent = masked ? "???" : w.lemma;
+      document.getElementById("inspPos").textContent = w.pos;
+      document.getElementById("inspIpa").textContent = masked ? `CEFR ${w.cefr}` : `${w.ipa} · CEFR ${w.cefr}`;
+      document.getElementById("inspMeaning").textContent = w.meanings[state.lang] || w.meanings.ja;
+      const sen = w.context_sentences[0];
+      const highlighted = masked
+        ? sen.en.replace(new RegExp(`(${w.lemma})`, "gi"), '<span class="text-amber-300 font-semibold">[ _____ ]</span>')
+        : sen.en.replace(new RegExp(`(${w.lemma})`, "gi"), '<span class="text-cyan-300 font-semibold underline decoration-cyan-400/50">$1</span>');
+      document.getElementById("inspSentenceEn").innerHTML = highlighted;
+      document.getElementById("inspSentenceLoc").textContent = sen[state.lang] || sen.ja;
+      document.getElementById("inspEtymology").textContent = `語源: ${w.etymology_parts}`;
+      const ret = state.srs[w.word_id] ? state.srs[w.word_id].retention : 0;
+      document.getElementById("inspRetention").textContent = `記憶保持率: ${ret}%`;
+    }
+
+    function updateTopMetrics() {
+      document.getElementById("streakCount").textContent = state.streak;
+      document.getElementById("coinCount").textContent = state.coins;
+      document.getElementById("shieldCount").textContent = state.shields;
+      document.getElementById("dailyProgressText").textContent = `${state.dailyCount} / 10`;
+      document.getElementById("dailyProgressBar").style.width = `${(state.dailyCount / 10) * 100}%`;
+      document.getElementById("guildBossHp").textContent = state.guildBossHp.toLocaleString();
+      document.getElementById("guildBossBar").style.width = `${(state.guildBossHp / 3000) * 100}%`;
+
+      const unlockedCount = Object.values(state.srs).filter(s => s.unlocked).length;
+      document.getElementById("masteredBadge").textContent = `${unlockedCount} / ${WORDS.length}`;
+
+      // NOAH Evolution check
+      const { verb, adjective, noun } = state.posCounts;
+      const total = verb + adjective + noun;
+      let form = "Droplet";
+      if (total >= 3) {
+        if (verb >= adjective && verb >= noun) form = "Wind Wolf";
+        else if (adjective >= verb && adjective >= noun) form = "Prism Bird";
+        else form = "Astral Spirit";
+      }
+      document.getElementById("noahFormBadge").textContent = `NOAH · ${form}`;
+
+      // Active publisher pill
+      const list = state.publisherLevel === "JHS" ? JHS_PUBLISHERS : HS_PUBLISHERS;
+      const pub = list.find(p => p.id === state.publisherId) || list[0];
+      document.getElementById("activePublisherPill").textContent = `${pub.name} · ${pub.series}`;
+    }
+
+    // =========================================================================
+    // 7. 2.5D ISOMETRIC DIORAMA CANVAS RENDERER
+    // =========================================================================
+    const dioramaCanvas = document.getElementById("dioramaCanvas");
+    const dCtx = dioramaCanvas.getContext("2d");
+
+    function resizeDiorama() {
+      const rect = dioramaCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dioramaCanvas.width = rect.width * dpr;
+      dioramaCanvas.height = rect.height * dpr;
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initDioramaScene() {
+      for (let i = 0; i < 28; i++) {
+        particles.push({
+          x: Math.random(), y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.0008,
+          vy: -0.0005 - Math.random() * 0.001,
+          r: 1 + Math.random() * 2.2
+        });
+      }
+    }
+
+    function drawDiorama(time) {
+      const w = dioramaCanvas.clientWidth;
+      const h = dioramaCanvas.clientHeight;
+      if (!w || !h) { requestAnimationFrame(drawDiorama); return; }
+
+      const unlockedCount = Object.values(state.srs).filter(s => s.unlocked).length;
+      const colorRatio = Math.min(1, unlockedCount / 12);
+
+      // Background wash
+      dCtx.clearRect(0, 0, w, h);
+      const bgGrad = dCtx.createLinearGradient(0, 0, 0, h);
+      bgGrad.addColorStop(0, colorRatio > 0.2 ? "#0e1726" : "#0b0d12");
+      bgGrad.addColorStop(1, "#07090d");
+      dCtx.fillStyle = bgGrad;
+      dCtx.fillRect(0, 0, w, h);
+
+      // Draw 3 Isometric Floating Platforms
+      const cx = w * 0.5;
+      const cy = h * 0.62;
+      const isoPlatforms = [
+        { x: cx - 140, y: cy + 15, rx: 85, ry: 40, label: "Village (JHS)", tier: "JHS_1" },
+        { x: cx, y: cy - 20, rx: 105, ry: 48, label: "Central Shrine", tier: "JHS_3" },
+        { x: cx + 145, y: cy - 60, rx: 85, ry: 40, label: "Astral Tower (HS)", tier: "HS_EC1" }
+      ];
+
+      // Connecting Glowing Bridges
+      dCtx.save();
+      dCtx.strokeStyle = unlockedCount >= 1 ? "rgba(0, 229, 255, 0.55)" : "rgba(244, 239, 230, 0.16)";
+      dCtx.lineWidth = unlockedCount >= 1 ? 3 : 1.5;
+      dCtx.setLineDash(unlockedCount >= 1 ? [] : [6, 6]);
+      dCtx.beginPath();
+      dCtx.moveTo(isoPlatforms[0].x, isoPlatforms[0].y);
+      dCtx.lineTo(isoPlatforms[1].x, isoPlatforms[1].y);
+      dCtx.lineTo(isoPlatforms[2].x, isoPlatforms[2].y);
+      dCtx.stroke();
+      dCtx.restore();
+
+      isoPlatforms.forEach((p, idx) => {
+        const floatY = Math.sin(time * 0.0015 + idx * 1.4) * 5;
+        const py = p.y + floatY;
+
+        // Island Shadow & Body
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.ellipse(p.x, py, p.rx, p.ry, 0, 0, Math.PI * 2);
+        dCtx.fillStyle = colorRatio > idx * 0.25 ? "rgba(20, 34, 52, 0.92)" : "rgba(22, 24, 28, 0.9)";
+        dCtx.fill();
+        dCtx.lineWidth = 1.5;
+        dCtx.strokeStyle = colorRatio > idx * 0.25 ? "rgba(0, 229, 255, 0.5)" : "rgba(244, 239, 230, 0.2)";
+        dCtx.stroke();
+
+        // Lantern / Tower silhouette
+        dCtx.fillStyle = unlockedCount > idx * 3 ? "#ffd54f" : "rgba(244, 239, 230, 0.25)";
+        dCtx.beginPath();
+        dCtx.arc(p.x, py - 18, 6 + (unlockedCount > idx * 3 ? 2 : 0), 0, Math.PI * 2);
+        dCtx.fill();
+
+        dCtx.fillStyle = "rgba(244, 239, 230, 0.65)";
+        dCtx.font = "11px Inter, sans-serif";
+        dCtx.textAlign = "center";
+        dCtx.fillText(p.label, p.x, py + p.ry + 16);
+        dCtx.restore();
+      });
+
+      // Yesterday's Ghost
+      if (state.ghostActive) {
+        ghostPos.angle += 0.015;
+        const gx = cx - 90 + Math.cos(ghostPos.angle) * 28;
+        const gy = cy + Math.sin(ghostPos.angle) * 14;
+        dCtx.save();
+        dCtx.fillStyle = "rgba(255, 255, 255, 0.28)";
+        dCtx.beginPath();
+        dCtx.arc(gx, gy - 12, 9, 0, Math.PI * 2);
+        dCtx.fill();
+        dCtx.font = "10px Inter";
+        dCtx.fillStyle = "rgba(255, 213, 79, 0.7)";
+        dCtx.textAlign = "center";
+        dCtx.fillText("Ghost", gx, gy - 25);
+        dCtx.restore();
+      }
+
+      // NOAH Companion
+      noahPos.x += (noahPos.tx - noahPos.x) * 0.06;
+      noahPos.y += (noahPos.ty - noahPos.y) * 0.06;
+      const nx = noahPos.x * w;
+      const ny = noahPos.y * h + Math.sin(time * 0.004) * 6;
+      dCtx.save();
+      const noahColor = noahPos.mood > 0 ? "#ffd54f" : noahPos.mood < 0 ? "#fb7185" : "#00e5ff";
+      dCtx.shadowColor = noahColor;
+      dCtx.shadowBlur = 18;
+      dCtx.fillStyle = noahColor;
+      dCtx.beginPath();
+      dCtx.arc(nx, ny, 12, 0, Math.PI * 2);
+      dCtx.fill();
+      // Minimalist Eyes
+      dCtx.shadowBlur = 0;
+      dCtx.fillStyle = "#090c12";
+      dCtx.beginPath();
+      dCtx.arc(nx - 4, ny - 1, 2, 0, Math.PI * 2);
+      dCtx.arc(nx + 4, ny - 1, 2, 0, Math.PI * 2);
+      dCtx.fill();
+      dCtx.restore();
+
+      // Expanding Ink Color Waves
+      colorWaves.forEach((cw, i) => {
+        cw.r += 11;
+        cw.alpha *= 0.94;
+        dCtx.save();
+        dCtx.strokeStyle = cw.color;
+        dCtx.globalAlpha = cw.alpha;
+        dCtx.lineWidth = 3;
+        dCtx.beginPath();
+        dCtx.arc(cw.x * w, cw.y * h, cw.r, 0, Math.PI * 2);
+        dCtx.stroke();
+        dCtx.restore();
+        if (cw.alpha < 0.03) colorWaves.splice(i, 1);
+      });
+
+      // Ambient Particles
+      particles.forEach(pt => {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        if (pt.y < 0) pt.y = 1;
+        if (pt.x < 0) pt.x = 1;
+        if (pt.x > 1) pt.x = 0;
+        dCtx.fillStyle = colorRatio > 0.15 ? "rgba(0, 229, 255, 0.45)" : "rgba(244, 239, 230, 0.2)";
+        dCtx.beginPath();
+        dCtx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2);
+        dCtx.fill();
+      });
+
+      requestAnimationFrame(drawDiorama);
+    }
+
+    // Drag-and-drop onto canvas
+    dioramaCanvas.addEventListener("dragover", e => e.preventDefault());
+    dioramaCanvas.addEventListener("drop", e => {
+      e.preventDefault();
+      const wid = e.dataTransfer.getData("text/plain");
+      const wObj = WORDS.find(w => w.word_id === wid);
+      if (wObj) handleWordCast(wObj);
+    });
+    dioramaCanvas.addEventListener("click", e => {
+      const rect = dioramaCanvas.getBoundingClientRect();
+      noahPos.tx = (e.clientX - rect.left) / rect.width;
+      noahPos.ty = (e.clientY - rect.top) / rect.height;
+      ensureAudio();
+    });
+
+    // =========================================================================
+    // 8. DAILY TAPESTRY PROCEDURAL ART
+    // =========================================================================
+    function renderTapestry() {
+      const c = document.getElementById("tapestryCanvas");
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#0b0f17";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const count = state.todayWords.length;
+      if (count === 0) {
+        ctx.fillStyle = "rgba(244,239,230,0.35)";
+        ctx.font = "12px Inter";
+        ctx.textAlign = "center";
+        ctx.fillText("Master words today to weave your tapestry", c.width / 2, c.height / 2 + 4);
+        return;
+      }
+
+      state.todayWords.forEach((word, idx) => {
+        const x = ((idx * 47 + 28) % (c.width - 40)) + 20;
+        const y = ((idx * 31 + 25) % (c.height - 30)) + 15;
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, 28);
+        grad.addColorStop(0, idx % 2 === 0 ? "rgba(0, 229, 255, 0.7)" : "rgba(255, 213, 79, 0.7)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, 28, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(244, 239, 230, 0.85)";
+        ctx.font = "10px Georgia, serif";
+        ctx.fillText(word, x - 12, y + 3);
+      });
+      document.getElementById("tapestryCaption").textContent = `${state.todayWords.length} words woven today`;
+    }
+
+    // =========================================================================
+    // 9. PUBLISHERS, FORGE, CODEX, GUILD & CHARTS
+    // =========================================================================
+    function renderPublishers() {
+      const jhsGrid = document.getElementById("jhsPublisherGrid");
+      const hsGrid = document.getElementById("hsPublisherGrid");
+      jhsGrid.innerHTML = "";
+      hsGrid.innerHTML = "";
+
+      const mkBtn = (level, pub) => {
+        const active = state.publisherLevel === level && state.publisherId === pub.id;
+        const b = document.createElement("button");
+        b.className = `p-3 rounded-2xl text-left border transition ${active ? "glass-cyan border-cyan-400" : "bg-black/30 border-white/10 hover:border-white/30"}`;
+        b.innerHTML = `<div class="text-xs font-bold text-[#f4efe6]">${pub.name}</div><div class="text-[11px] text-[#a6a29a] mt-0.5">${pub.series}</div>`;
+        b.addEventListener("click", () => {
+          state.publisherLevel = level;
+          state.publisherId = pub.id;
+          saveState();
+          updateTopMetrics();
+          renderPublishers();
+          showToast(`${pub.name} (${pub.series}) を選択しました`);
+        });
+        return b;
+      };
+
+      JHS_PUBLISHERS.forEach(p => jhsGrid.appendChild(mkBtn("JHS", p)));
+      HS_PUBLISHERS.forEach(p => hsGrid.appendChild(mkBtn("HS", p)));
+      document.getElementById("atlasSeedCount").textContent = `${WORDS.length}語（即時拡張可）`;
+    }
+
+    const FORGE_RECIPES = [
+      { parts: ["in-", "nov", "-ative"], word: "innovative", hint: "中へ + 新しい + 性質" },
+      { parts: ["trans-", "par", "-ent"], word: "transparent", hint: "向こうへ + 現れる" },
+      { parts: ["re-", "flect"], word: "reflect", hint: "後ろへ + 曲げる" },
+      { parts: ["con-", "nect"], word: "connect", hint: "共に + 結ぶ" },
+      { parts: ["en-", "courage"], word: "encourage", hint: "〜にする + 勇気" },
+      { parts: ["em-", "pathy"], word: "empathy", hint: "中に + 感じる" }
+    ];
+    const ALL_SHARDS = ["in-", "nov", "-ative", "trans-", "par", "-ent", "re-", "flect", "con-", "nect", "en-", "courage", "em-", "pathy"];
+
+    function renderForge() {
+      const pool = document.getElementById("shardPool");
+      const slots = document.getElementById("anvilSlots");
+      pool.innerHTML = "";
+      slots.innerHTML = "";
+
+      if (state.selectedShardIds.length === 0) {
+        slots.innerHTML = '<span class="text-xs text-[#a6a29a]">下のカケラをタップして合成</span>';
+      } else {
+        state.selectedShardIds.forEach(s => {
+          const tag = document.createElement("span");
+          tag.className = "px-3 py-1.5 rounded-xl glass-cyan text-xs font-bold text-cyan-200";
+          tag.textContent = s;
+          slots.appendChild(tag);
+        });
+      }
+
+      ALL_SHARDS.forEach(s => {
+        const b = document.createElement("button");
+        b.className = "px-3 py-1.5 rounded-xl bg-black/40 border border-white/15 hover:border-cyan-400 text-xs font-medium text-[#f4efe6] transition";
+        b.textContent = s;
+        b.addEventListener("click", () => {
+          if (state.selectedShardIds.length < 3) {
+            state.selectedShardIds.push(s);
+            playChime(440, "sine", 0.12);
+            renderForge();
+          }
+        });
+        pool.appendChild(b);
+      });
+    }
+
+    function renderCodex() {
+      const q = (document.getElementById("codexSearch").value || "").toLowerCase();
+      const tier = document.getElementById("codexTierFilter").value;
+      const grid = document.getElementById("codexGrid");
+      grid.innerHTML = "";
+
+      const filtered = WORDS.filter(w => {
+        if (tier !== "ALL" && w.tier !== tier) return false;
+        if (!q) return true;
+        return w.lemma.toLowerCase().includes(q) || (w.meanings[state.lang] || "").toLowerCase().includes(q);
+      });
+
+      filtered.forEach(w => {
+        const srs = state.srs[w.word_id];
+        const ret = srs ? srs.retention : 0;
+        const card = document.createElement("div");
+        card.className = "bg-black/35 rounded-2xl p-3.5 border border-white/10 hover:border-cyan-400/50 transition cursor-pointer flex flex-col gap-1.5";
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-editorial font-bold text-base text-[#f4efe6]">${w.lemma}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${ret >= 70 ? "bg-cyan-500/20 text-cyan-300" : ret > 0 ? "bg-rose-500/20 text-rose-300" : "bg-white/10 text-[#a6a29a]"}">${ret > 0 ? ret + "%" : "未習得"}</span>
+          </div>
+          <div class="text-xs text-amber-200">${w.meanings[state.lang] || w.meanings.ja}</div>
+          <div class="text-[11px] text-[#a6a29a] truncate">${w.etymology_parts}</div>
+        `;
+        card.addEventListener("click", () => {
+          updateInspector(w);
+          speakWord(w.lemma);
+          switchTab("world");
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGuild() {
+      const peers = [
+        { name: "Ren (東京書籍)", dmg: 640 },
+        { name: "Yuna (数研出版)", dmg: 580 },
+        { name: "Haru (三省堂)", dmg: 490 },
+        { name: "Mio (啓林館)", dmg: 420 }
+      ];
+      const box = document.getElementById("guildMembersList");
+      box.innerHTML = peers.map(p => `<div class="bg-black/30 rounded-xl px-2.5 py-1.5 border border-white/10 flex justify-between"><span class="text-[#f4efe6]">${p.name}</span><span class="text-cyan-300">${p.dmg}</span></div>`).join("");
+    }
+
+    let srsChart = null;
+    let posChart = null;
+    function renderCharts() {
+      const ctx1 = document.getElementById("srsForecastChart").getContext("2d");
+      const ctx2 = document.getElementById("posChart").getContext("2d");
+      const unlocked = Object.values(state.srs).filter(s => s.unlocked).length;
+
+      if (srsChart) srsChart.destroy();
+      srsChart = new Chart(ctx1, {
+        type: "line",
+        data: {
+          labels: ["Today", "+1d", "+2d", "+3d", "+4d", "+5d", "+6d"],
+          datasets: [{
+            label: "Reviews Due",
+            data: [Math.max(2, unlocked), 4, 6, 3, 5, 2, 4],
+            borderColor: "#00e5ff",
+            backgroundColor: "rgba(0, 229, 255, 0.15)",
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#f4efe6" } } },
+          scales: {
+            x: { ticks: { color: "#a6a29a" }, grid: { color: "rgba(255,255,255,0.06)" } },
+            y: { ticks: { color: "#a6a29a" }, grid: { color: "rgba(255,255,255,0.06)" } }
+          }
+        }
+      });
+
+      if (posChart) posChart.destroy();
+      posChart = new Chart(ctx2, {
+        type: "doughnut",
+        data: {
+          labels: ["Verbs", "Adjectives", "Nouns"],
+          datasets: [{
+            data: [
+              Math.max(1, state.posCounts.verb),
+              Math.max(1, state.posCounts.adjective),
+              Math.max(1, state.posCounts.noun)
+            ],
+            backgroundColor: ["#00e5ff", "#ffd54f", "#a78bfa"],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#f4efe6" } } }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. NAVIGATION & EVENT BINDINGS
+    // =========================================================================
+    function switchTab(tabId) {
+      ["world", "atlas", "forge", "codex", "analytics"].forEach(id => {
+        const sec = document.getElementById(`view-${id}`);
+        if (id === tabId) {
+          sec.classList.remove("hidden");
+          sec.classList.add("flex");
+        } else {
+          sec.classList.add("hidden");
+          sec.classList.remove("flex");
+        }
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tabId;
+        btn.classList.toggle("bg-cyan-400/20", active);
+        btn.classList.toggle("text-cyan-200", active);
+        btn.classList.toggle("text-[#a6a29a]", !active);
+      });
+      if (tabId === "analytics") renderCharts();
+      if (tabId === "world") setTimeout(resizeDiorama, 50);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.getElementById("langSelect").value = state.lang;
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      saveState();
+      applyI18n();
+      if (currentEncounter) updateInspector(currentEncounter.targetWordObj);
+    });
+
+    document.getElementById("muteBtn").addEventListener("click", () => {
+      state.muted = !state.muted;
+      saveState();
+      showToast(state.muted ? "Sound Muted" : "Sound Active");
+    });
+
+    document.getElementById("inspSpeakBtn").addEventListener("click", () => {
+      if (activeInspectedWord) speakWord(activeInspectedWord.lemma);
+    });
+    document.getElementById("bossInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("bossSubmitBtn").click();
+    });
+
+    document.getElementById("bossToggleBtn").addEventListener("click", () => {
+      state.bossMode = !state.bossMode;
+      renderEncounterUI();
+    });
+
+    document.getElementById("bossAudioBtn").addEventListener("click", () => {
+      if (currentEncounter) speakWord(currentEncounter.targetWordObj.lemma);
+    });
+
+    document.getElementById("bossSubmitBtn").addEventListener("click", () => {
+      if (!currentEncounter) return;
+      const val = document.getElementById("bossInput").value.trim().toLowerCase();
+      document.getElementById("bossInput").value = "";
+      if (val === currentEncounter.targetWordObj.lemma.toLowerCase()) {
+        handleWordCast(currentEncounter.targetWordObj, 2);
+      } else {
+        playErrorSound();
+        showToast("スペルが異なります。もう一度！", "rose");
+      }
+    });
+
+    document.getElementById("voiceBoostBtn").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("このブラウザは音声認識非対応です（タップ操作で進行可能）", "rose");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "en-US";
+      showToast("🎤 ターゲット英単語を発音してください...", "gold");
+      rec.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript.trim().toLowerCase();
+        if (currentEncounter && spoken.includes(currentEncounter.targetWordObj.lemma.toLowerCase())) {
+          handleWordCast(currentEncounter.targetWordObj, 3);
+        } else {
+          showToast(`認識: "${spoken}" — もう一度！`, "rose");
+        }
+      };
+      rec.onerror = () => showToast("音声認識に失敗しました", "rose");
+      rec.start();
+    });
+
+    document.getElementById("decayTestBtn").addEventListener("click", () => {
+      const unlockedKeys = Object.keys(state.srs);
+      if (unlockedKeys.length === 0) {
+        state.srs[WORDS[0].word_id] = { retention: 45, reps: 1, unlocked: true };
+      } else {
+        state.srs[unlockedKeys[0]].retention = 45;
+      }
+      saveState();
+      pickNextEncounter();
+      showToast("忘却の風化をシミュレートしました！", "rose");
+    });
+
+    const TIERS = ["ALL", "JHS_1", "JHS_2", "JHS_3", "HS_EC1", "HS_EC2_3"];
+    const TIER_LABELS = { ALL: "全学年 (All)", JHS_1: "Tier 1 · 中1", JHS_2: "Tier 2 · 中2", JHS_3: "Tier 3 · 中3", HS_EC1: "Tier 4 · 高校EC1", HS_EC2_3: "Tier 5 · 高校難関" };
+    document.getElementById("tierSelectBtn").addEventListener("click", () => {
+      const idx = (TIERS.indexOf(state.activeTier) + 1) % TIERS.length;
+      state.activeTier = TIERS[idx];
+      document.getElementById("currentTierLabel").textContent = TIER_LABELS[state.activeTier];
+      saveState();
+      pickNextEncounter();
+    });
+
+    document.getElementById("ghostSyncBtn").classList.remove("hidden");
+    document.getElementById("ghostSyncBtn").addEventListener("click", () => {
+      state.coins += 30;
+      state.ghostActive = false;
+      saveState();
+      updateTopMetrics();
+      document.getElementById("ghostSyncBtn").classList.add("hidden");
+      showToast("👻 昨日の自分とシンクロ！ +30 Coins", "gold");
+    });
+
+    // Forge events
+    document.getElementById("forgeClearBtn").addEventListener("click", () => {
+      state.selectedShardIds = [];
+      document.getElementById("forgeResultBox").textContent = "";
+      renderForge();
+    });
+    document.getElementById("forgeSynthesizeBtn").addEventListener("click", () => {
+      const joined = state.selectedShardIds.join("|");
+      const match = FORGE_RECIPES.find(r => r.parts.join("|") === joined);
+      if (match) {
+        playSuccessSound();
+        state.etymologyBuff = true;
+        state.coins += 25;
+        document.getElementById("forgeResultBox").textContent = `✨ 錬成成功！ [${match.word}] (${match.hint}) +25 Coins & 語源バフ発動！`;
+        state.selectedShardIds = [];
+        saveState();
+        updateTopMetrics();
+        renderForge();
+      } else {
+        playErrorSound();
+        document.getElementById("forgeResultBox").textContent = "反応しませんでした（例: in- + nov + -ative を試そう）";
+      }
+    });
+
+    // Shop Modal
+    document.getElementById("shopBtn").addEventListener("click", () => document.getElementById("shopModal").classList.remove("hidden"));
+    document.getElementById("closeShopBtn").addEventListener("click", () => document.getElementById("shopModal").classList.add("hidden"));
+    document.getElementById("buyShieldBtn").addEventListener("click", () => {
+      if (state.coins >= 50) {
+        state.coins -= 50;
+        state.shields += 1;
+        saveState();
+        updateTopMetrics();
+        showToast("🛡️ Time Shield を購入しました！", "gold");
+      } else {
+        showToast("コインが足りません (50 Coins必要)", "rose");
+      }
+    });
+
+    // Drama Modal
+    document.getElementById("dramaBtn").addEventListener("click", () => {
+      document.getElementById("dramaModal").classList.remove("hidden");
+      const box = document.getElementById("dramaChoices");
+      box.innerHTML = "";
+      ["persuade", "empathy", "hesitate", "collapse"].forEach(opt => {
+        const b = document.createElement("button");
+        b.className = "p-2.5 rounded-xl bg-white/10 hover:bg-cyan-500/20 border border-white/15 text-xs font-semibold text-[#f4efe6]";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          if (opt === "persuade" || opt === "empathy") {
+            playSuccessSound();
+            document.getElementById("dramaFeedback").textContent = `Gatekeeper: "Your word '${opt}' moved my heart. Pass through!" (+20 Coins)`;
+            state.coins += 20;
+            saveState();
+            updateTopMetrics();
+          } else {
+            playErrorSound();
+            document.getElementById("dramaFeedback").textContent = `Gatekeeper: "That didn't quite fit the moment..."`;
+          }
+        });
+        box.appendChild(b);
+      });
+    });
+    document.getElementById("closeDramaBtn").addEventListener("click", () => document.getElementById("dramaModal").classList.add("hidden"));
+
+    // Codex Filters
+    document.getElementById("codexSearch").addEventListener("input", renderCodex);
+    document.getElementById("codexTierFilter").addEventListener("change", renderCodex);
+    document.getElementById("entropyArenaBtn").addEventListener("click", () => {
+      document.getElementById("decayTestBtn").click();
+      switchTab("world");
+    });
+
+    // JSON Import / Export
+    document.getElementById("jsonExportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ schema_version: "1.0.0", words: WORDS }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "semantica_corpus.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById("jsonImportInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.words) && data.words.length > 0) {
+            WORDS = data.words.map((w, i) => ({
+              word_id: w.word_id || `ext_${i}`,
+              lemma: w.lemma,
+              pos: w.pos || "noun",
+              ipa: w.ipa || "",
+              cefr: w.cefr || "B1",
+              tier: w.tier || "JHS_1",
+              meanings: w.meanings || { ja: w.lemma, en: w.lemma, ko: w.lemma, es: w.lemma },
+              semantic_effect: w.semantic_effect || { visual_vfx: "bloom" },
+              etymology_parts: Array.isArray(w.etymology_parts) ? w.etymology_parts.map(p => p.part).join("+") : (w.etymology_parts || ""),
+              context_sentences: w.context_sentences || [{ en: w.lemma, ja: w.lemma, ko: w.lemma, es: w.lemma }],
+              publishers: w.publishers || ["tokyo_shoseki"]
+            }));
+            renderPublishers();
+            renderCodex();
+            pickNextEncounter();
+            showToast(`✅ ${WORDS.length}語を読み込みました！`, "gold");
+          }
+        } catch (err) {
+          showToast("JSON形式が正しくありません", "rose");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Add Word Modal Events
+    document.getElementById("openAddWordBtn").addEventListener("click", () => {
+      document.getElementById("addWordModal").classList.remove("hidden");
+    });
+    document.getElementById("closeAddWordBtn").addEventListener("click", () => {
+      document.getElementById("addWordModal").classList.add("hidden");
+    });
+    document.getElementById("saveNewWordBtn").addEventListener("click", () => {
+      const lemma = document.getElementById("awLemma").value.trim();
+      const ja = document.getElementById("awJa").value.trim();
+      if (!lemma || !ja) {
+        showToast("英単語と日本語の意味は必須です", "rose");
+        return;
+      }
+      const pos = document.getElementById("awPos").value;
+      const ipa = document.getElementById("awIpa").value.trim() || `/${lemma}/`;
+      const tier = document.getElementById("awTier").value;
+      const etym = document.getElementById("awEtym").value.trim() || "カスタム登録";
+      const senEn = document.getElementById("awSenEn").value.trim() || `This world remembers ${lemma}.`;
+      const senJa = document.getElementById("awSenJa").value.trim() || `この世界は「${ja}」を記憶する。`;
+      const newObj = mkWord(`w_custom_${Date.now()}`, lemma, pos, ipa, "B1", tier, ja, lemma, ja, lemma, "bloom", etym, senEn, senJa, [state.publisherId]);
+      WORDS.unshift(newObj);
+      document.getElementById("addWordModal").classList.add("hidden");
+      ["awLemma", "awIpa", "awJa", "awEtym", "awSenEn", "awSenJa"].forEach(id => { document.getElementById(id).value = ""; });
+      renderCodex();
+      renderPublishers();
+      updateTopMetrics();
+      showToast(`✨「${lemma}」を登録しました！（JSON書出で保存可能）`, "gold");
+    });
+
+    // =========================================================================
+    // 11. BOOTSTRAP ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener("resize", resizeDiorama);
+    window.addEventListener("load", () => {
+      if (window.lucide) lucide.createIcons();
+      resizeDiorama();
+      initDioramaScene();
+      applyI18n();
+      updateTopMetrics();
+      renderForge();
+      renderGuild();
+      renderTapestry();
+      pickNextEncounter();
+      requestAnimationFrame(drawDiorama);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1897 @@
+{
+  "schema_version": "1.0.0",
+  "word_count": 60,
+  "words": [
+    {
+      "word_id": "w01",
+      "lemma": "lantern",
+      "pos": "noun",
+      "ipa": "/ˈlæn.tən/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "提灯・ランタン",
+        "en": "portable lamp",
+        "ko": "등불",
+        "es": "farol"
+      },
+      "semantic_effect": {
+        "visual_vfx": "light"
+      },
+      "etymology_parts": "光を囲う灯り",
+      "context_sentences": [
+        {
+          "en": "She lit a golden lantern in the dark village.",
+          "ja": "彼女は暗い村で金色のランタンを灯した。",
+          "ko": "彼女は暗い村で金色のランタンを灯した。",
+          "es": "She lit a golden lantern in the dark village."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kyoiku_shuppan",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w02",
+      "lemma": "breeze",
+      "pos": "noun",
+      "ipa": "/briːz/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "そよ風",
+        "en": "gentle wind",
+        "ko": "산들바람",
+        "es": "brisa"
+      },
+      "semantic_effect": {
+        "visual_vfx": "wind"
+      },
+      "etymology_parts": "柔らかな風",
+      "context_sentences": [
+        {
+          "en": "A cool breeze moved the ink leaves.",
+          "ja": "涼しいそよ風が墨の葉を揺らした。",
+          "ko": "涼しいそよ風が墨の葉を揺らした。",
+          "es": "A cool breeze moved the ink leaves."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w03",
+      "lemma": "bridge",
+      "pos": "noun",
+      "ipa": "/brɪdʒ/",
+      "cefr": "A1",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "橋・架け橋",
+        "en": "structure over a gap",
+        "ko": "다리",
+        "es": "puente"
+      },
+      "semantic_effect": {
+        "visual_vfx": "bridge"
+      },
+      "etymology_parts": "渡す構造物",
+      "context_sentences": [
+        {
+          "en": "A glowing bridge connected the two islands.",
+          "ja": "光る橋が2つの島を繋いだ。",
+          "ko": "光る橋が2つの島を繋いだ。",
+          "es": "A glowing bridge connected the two islands."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "kyoiku_shuppan",
+        "mitsumura",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w04",
+      "lemma": "discover",
+      "pos": "verb",
+      "ipa": "/dɪˈskʌv.ər/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "発見する",
+        "en": "find for the first time",
+        "ko": "발견하다",
+        "es": "descubrir"
+      },
+      "semantic_effect": {
+        "visual_vfx": "reveal"
+      },
+      "etymology_parts": "dis(外す)+cover(覆う)",
+      "context_sentences": [
+        {
+          "en": "We will discover a hidden shrine.",
+          "ja": "私たちは隠された社を発見するだろう。",
+          "ko": "私たちは隠された社を発見するだろう。",
+          "es": "We will discover a hidden shrine."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w05",
+      "lemma": "protect",
+      "pos": "verb",
+      "ipa": "/prəˈtekt/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "守る・保護する",
+        "en": "keep safe",
+        "ko": "보호하다",
+        "es": "proteger"
+      },
+      "semantic_effect": {
+        "visual_vfx": "shield"
+      },
+      "etymology_parts": "pro(前で)+tect(覆う)",
+      "context_sentences": [
+        {
+          "en": "The barrier can protect the forest.",
+          "ja": "結界は森を守ることができる。",
+          "ko": "結界は森を守ることができる。",
+          "es": "The barrier can protect the forest."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w06",
+      "lemma": "whisper",
+      "pos": "verb",
+      "ipa": "/ˈwɪs.pər/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "ささやく",
+        "en": "speak softly",
+        "ko": "속삭이다",
+        "es": "susurrar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "ripple"
+      },
+      "etymology_parts": "息の擬音語",
+      "context_sentences": [
+        {
+          "en": "The spirit began to whisper a secret.",
+          "ja": "精霊は秘密をささやき始めた。",
+          "ko": "精霊は秘密をささやき始めた。",
+          "es": "The spirit began to whisper a secret."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "kyoiku_shuppan",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w07",
+      "lemma": "journey",
+      "pos": "noun",
+      "ipa": "/ˈdʒɜː.ni/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "旅・道のり",
+        "en": "travel from place to place",
+        "ko": "여행",
+        "es": "viaje"
+      },
+      "semantic_effect": {
+        "visual_vfx": "trail"
+      },
+      "etymology_parts": "jour(1日)",
+      "context_sentences": [
+        {
+          "en": "Our journey across the world begins today.",
+          "ja": "世界を巡る私たちの旅が今日始まる。",
+          "ko": "世界を巡る私たちの旅が今日始まる。",
+          "es": "Our journey across the world begins today."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido"
+      ]
+    },
+    {
+      "word_id": "w08",
+      "lemma": "gather",
+      "pos": "verb",
+      "ipa": "/ˈɡæð.ər/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "集める",
+        "en": "bring together",
+        "ko": "모으다",
+        "es": "reunir"
+      },
+      "semantic_effect": {
+        "visual_vfx": "vortex"
+      },
+      "etymology_parts": "一つにまとめる",
+      "context_sentences": [
+        {
+          "en": "Let us gather light shards before sunset.",
+          "ja": "日没前に光のカケラを集めよう。",
+          "ko": "日没前に光のカケラを集めよう。",
+          "es": "Let us gather light shards before sunset."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w09",
+      "lemma": "spark",
+      "pos": "noun",
+      "ipa": "/spɑːk/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "火花・ひらめき",
+        "en": "small fiery particle",
+        "ko": "불꽃",
+        "es": "chispa"
+      },
+      "semantic_effect": {
+        "visual_vfx": "spark"
+      },
+      "etymology_parts": "弾ける光",
+      "context_sentences": [
+        {
+          "en": "One tiny spark awakened the sleeping tower.",
+          "ja": "小さな火花が眠っていた塔を目覚めさせた。",
+          "ko": "小さな火花が眠っていた塔を目覚めさせた。",
+          "es": "One tiny spark awakened the sleeping tower."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "kyoiku_shuppan",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w10",
+      "lemma": "harmony",
+      "pos": "noun",
+      "ipa": "/ˈhɑː.mə.ni/",
+      "cefr": "B1",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "調和・和音",
+        "en": "peaceful agreement",
+        "ko": "조화",
+        "es": "armonía"
+      },
+      "semantic_effect": {
+        "visual_vfx": "bloom"
+      },
+      "etymology_parts": "harm(結び合わせる)",
+      "context_sentences": [
+        {
+          "en": "Color and sound returned in harmony.",
+          "ja": "色彩と音が調和とともに戻ってきた。",
+          "ko": "色彩と音が調和とともに戻ってきた。",
+          "es": "Color and sound returned in harmony."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w11",
+      "lemma": "create",
+      "pos": "verb",
+      "ipa": "/kriˈeɪt/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "創造する",
+        "en": "make something new",
+        "ko": "창조하다",
+        "es": "crear"
+      },
+      "semantic_effect": {
+        "visual_vfx": "bloom"
+      },
+      "etymology_parts": "cre(生み出す)",
+      "context_sentences": [
+        {
+          "en": "Words can create a vibrant landscape.",
+          "ja": "言葉は鮮やかな風景を創造できる。",
+          "ko": "言葉は鮮やかな風景を創造できる。",
+          "es": "Words can create a vibrant landscape."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w12",
+      "lemma": "memory",
+      "pos": "noun",
+      "ipa": "/ˈmem.ər.i/",
+      "cefr": "A2",
+      "tier": "JHS_1",
+      "meanings": {
+        "ja": "記憶・思い出",
+        "en": "ability to remember",
+        "ko": "기억",
+        "es": "memoria"
+      },
+      "semantic_effect": {
+        "visual_vfx": "light"
+      },
+      "etymology_parts": "memor(心に留める)",
+      "context_sentences": [
+        {
+          "en": "Every glowing node holds a clear memory.",
+          "ja": "光るノードのすべてが澄んだ記憶を宿す。",
+          "ko": "光るノードのすべてが澄んだ記憶を宿す。",
+          "es": "Every glowing node holds a clear memory."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "kyoiku_shuppan"
+      ]
+    },
+    {
+      "word_id": "w13",
+      "lemma": "leap",
+      "pos": "verb",
+      "ipa": "/liːp/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "跳躍する",
+        "en": "jump high or far",
+        "ko": "도약하다",
+        "es": "saltar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "jump"
+      },
+      "etymology_parts": "大きく跳ぶ",
+      "context_sentences": [
+        {
+          "en": "NOAH can leap across the broken chasm.",
+          "ja": "ノアは崩れた谷間を飛び越えられる。",
+          "ko": "ノアは崩れた谷間を飛び越えられる。",
+          "es": "NOAH can leap across the broken chasm."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido"
+      ]
+    },
+    {
+      "word_id": "w14",
+      "lemma": "hesitate",
+      "pos": "verb",
+      "ipa": "/ˈhez.ɪ.teɪt/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "ためらう",
+        "en": "pause before acting",
+        "ko": "망설이다",
+        "es": "dudar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "freeze"
+      },
+      "etymology_parts": "hesit(立ち止まる)",
+      "context_sentences": [
+        {
+          "en": "The shadow beast began to hesitate.",
+          "ja": "影の獣はためらい始めた。",
+          "ko": "影の獣はためらい始めた。",
+          "es": "The shadow beast began to hesitate."
+        }
+      ],
+      "publishers": [
+        "sanseido",
+        "kyoiku_shuppan",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w15",
+      "lemma": "improve",
+      "pos": "verb",
+      "ipa": "/ɪmˈpruːv/",
+      "cefr": "A2",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "向上させる",
+        "en": "make better",
+        "ko": "향상시키다",
+        "es": "mejorar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "upgrade"
+      },
+      "etymology_parts": "im(中へ)+prove(良くする)",
+      "context_sentences": [
+        {
+          "en": "Daily practice will improve your power.",
+          "ja": "毎日の練習があなたの力を高める。",
+          "ko": "毎日の練習があなたの力を高める。",
+          "es": "Daily practice will improve your power."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w16",
+      "lemma": "tradition",
+      "pos": "noun",
+      "ipa": "/trəˈdɪʃ.ən/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "伝統",
+        "en": "custom passed down",
+        "ko": "전통",
+        "es": "tradición"
+      },
+      "semantic_effect": {
+        "visual_vfx": "scroll"
+      },
+      "etymology_parts": "tra(越えて)+dit(渡す)",
+      "context_sentences": [
+        {
+          "en": "This shrine preserves an old tradition.",
+          "ja": "この社は古い伝統を守り伝えている。",
+          "ko": "この社は古い伝統を守り伝えている。",
+          "es": "This shrine preserves an old tradition."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w17",
+      "lemma": "volunteer",
+      "pos": "noun",
+      "ipa": "/ˌvɒl.ənˈtɪər/",
+      "cefr": "A2",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "ボランティア",
+        "en": "person offering help",
+        "ko": "자원봉사자",
+        "es": "voluntario"
+      },
+      "semantic_effect": {
+        "visual_vfx": "ally"
+      },
+      "etymology_parts": "vol(意志)+eer(人)",
+      "context_sentences": [
+        {
+          "en": "A kind volunteer helped rebuild the gate.",
+          "ja": "親切なボランティアが門の再建を助けた。",
+          "ko": "親切なボランティアが門の再建を助けた。",
+          "es": "A kind volunteer helped rebuild the gate."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w18",
+      "lemma": "explore",
+      "pos": "verb",
+      "ipa": "/ɪkˈsplɔːr/",
+      "cefr": "A2",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "探検する",
+        "en": "travel to learn",
+        "ko": "탐험하다",
+        "es": "explorar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "radar"
+      },
+      "etymology_parts": "ex(外へ)+plore(求める)",
+      "context_sentences": [
+        {
+          "en": "Tap the ridge to explore the valley.",
+          "ja": "尾根をタップして谷を探検しよう。",
+          "ko": "尾根をタップして谷を探検しよう。",
+          "es": "Tap the ridge to explore the valley."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kyoiku_shuppan",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w19",
+      "lemma": "balance",
+      "pos": "noun",
+      "ipa": "/ˈbæl.əns/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "均衡・バランス",
+        "en": "even distribution",
+        "ko": "균형",
+        "es": "equilibrio"
+      },
+      "semantic_effect": {
+        "visual_vfx": "balance"
+      },
+      "etymology_parts": "bi(2)+lance(天秤)",
+      "context_sentences": [
+        {
+          "en": "Keep your balance on the floating stones.",
+          "ja": "浮かぶ石の上でバランスを保とう。",
+          "ko": "浮かぶ石の上でバランスを保とう。",
+          "es": "Keep your balance on the floating stones."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "sanseido",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w20",
+      "lemma": "reflect",
+      "pos": "verb",
+      "ipa": "/rɪˈflekt/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "反射する・熟考する",
+        "en": "throw back light",
+        "ko": "반사하다",
+        "es": "reflejar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "prism"
+      },
+      "etymology_parts": "re(後ろへ)+flect(曲げる)",
+      "context_sentences": [
+        {
+          "en": "The still water will reflect starlight.",
+          "ja": "静かな水面が星の光を反射するだろう。",
+          "ko": "静かな水面が星の光を反射するだろう。",
+          "es": "The still water will reflect starlight."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kyoiku_shuppan",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w21",
+      "lemma": "courage",
+      "pos": "noun",
+      "ipa": "/ˈkʌr.ɪdʒ/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "勇気",
+        "en": "ability to face fear",
+        "ko": "용기",
+        "es": "valentía"
+      },
+      "semantic_effect": {
+        "visual_vfx": "flare"
+      },
+      "etymology_parts": "cour(心)",
+      "context_sentences": [
+        {
+          "en": "With courage, a droplet can face giants.",
+          "ja": "勇気があれば小さな雫も巨人に挑める。",
+          "ko": "勇気があれば小さな雫も巨人に挑める。",
+          "es": "With courage, a droplet can face giants."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w22",
+      "lemma": "connect",
+      "pos": "verb",
+      "ipa": "/kəˈnekt/",
+      "cefr": "A2",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "つなぐ",
+        "en": "join together",
+        "ko": "연결하다",
+        "es": "conectar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "link"
+      },
+      "etymology_parts": "con(共に)+nect(結ぶ)",
+      "context_sentences": [
+        {
+          "en": "Connect the two broken circuits.",
+          "ja": "2つの切れた回路を繋ごう。",
+          "ko": "2つの切れた回路を繋ごう。",
+          "es": "Connect the two broken circuits."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w23",
+      "lemma": "respond",
+      "pos": "verb",
+      "ipa": "/rɪˈspɒnd/",
+      "cefr": "B1",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "応答する",
+        "en": "reply or react",
+        "ko": "응답하다",
+        "es": "responder"
+      },
+      "semantic_effect": {
+        "visual_vfx": "ripple"
+      },
+      "etymology_parts": "re(再び)+spond(約束)",
+      "context_sentences": [
+        {
+          "en": "The tower began to respond to your voice.",
+          "ja": "塔があなたの声に応答し始めた。",
+          "ko": "塔があなたの声に応答し始めた。",
+          "es": "The tower began to respond to your voice."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "kyoiku_shuppan",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w24",
+      "lemma": "imagine",
+      "pos": "verb",
+      "ipa": "/ɪˈmædʒ.ɪn/",
+      "cefr": "A2",
+      "tier": "JHS_2",
+      "meanings": {
+        "ja": "想像する",
+        "en": "form a mental image",
+        "ko": "상상하다",
+        "es": "imaginar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "bloom"
+      },
+      "etymology_parts": "image(像)",
+      "context_sentences": [
+        {
+          "en": "Imagine a world painted by your words.",
+          "ja": "言葉で描かれる世界を想像してみよう。",
+          "ko": "言葉で描かれる世界を想像してみよう。",
+          "es": "Imagine a world painted by your words."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido"
+      ]
+    },
+    {
+      "word_id": "w25",
+      "lemma": "sustainable",
+      "pos": "adjective",
+      "ipa": "/səˈsteɪ.nə.bəl/",
+      "cefr": "B2",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "持続可能な",
+        "en": "able to continue safely",
+        "ko": "지속 가능한",
+        "es": "sostenible"
+      },
+      "semantic_effect": {
+        "visual_vfx": "shield"
+      },
+      "etymology_parts": "sus+tain(保つ)+able",
+      "context_sentences": [
+        {
+          "en": "They built a sustainable energy core.",
+          "ja": "彼らは持続可能なエネルギー核を築いた。",
+          "ko": "彼らは持続可能なエネルギー核を築いた。",
+          "es": "They built a sustainable energy core."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w26",
+      "lemma": "transparent",
+      "pos": "adjective",
+      "ipa": "/trænsˈpær.ənt/",
+      "cefr": "B2",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "透明な",
+        "en": "allowing light through",
+        "ko": "투명한",
+        "es": "transparente"
+      },
+      "semantic_effect": {
+        "visual_vfx": "phase"
+      },
+      "etymology_parts": "trans(向こう)+par(現れる)",
+      "context_sentences": [
+        {
+          "en": "The stone wall turned transparent.",
+          "ja": "石壁が透明になり通路が現れた。",
+          "ko": "石壁が透明になり通路が現れた。",
+          "es": "The stone wall turned transparent."
+        }
+      ],
+      "publishers": [
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w27",
+      "lemma": "independent",
+      "pos": "adjective",
+      "ipa": "/ˌɪn.dɪˈpen.dənt/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "自立した",
+        "en": "not relying on others",
+        "ko": "독립적인",
+        "es": "independiente"
+      },
+      "semantic_effect": {
+        "visual_vfx": "orbit"
+      },
+      "etymology_parts": "in(否定)+de+pend(頼る)",
+      "context_sentences": [
+        {
+          "en": "Each tower became independent.",
+          "ja": "それぞれの塔が自立した。",
+          "ko": "それぞれの塔が自立した。",
+          "es": "Each tower became independent."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "kyoiku_shuppan"
+      ]
+    },
+    {
+      "word_id": "w28",
+      "lemma": "recognize",
+      "pos": "verb",
+      "ipa": "/ˈrek.əɡ.naɪz/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "認識する・見分ける",
+        "en": "identify patterns",
+        "ko": "인식하다",
+        "es": "reconocer"
+      },
+      "semantic_effect": {
+        "visual_vfx": "radar"
+      },
+      "etymology_parts": "re(再び)+cogn(知る)",
+      "context_sentences": [
+        {
+          "en": "NOAH can recognize hidden enemy patterns.",
+          "ja": "ノアは隠された敵のパターンを見抜ける。",
+          "ko": "ノアは隠された敵のパターンを見抜ける。",
+          "es": "NOAH can recognize hidden enemy patterns."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w29",
+      "lemma": "influence",
+      "pos": "noun",
+      "ipa": "/ˈɪn.flu.əns/",
+      "cefr": "B2",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "影響・影響力",
+        "en": "power to affect",
+        "ko": "영향력",
+        "es": "influencia"
+      },
+      "semantic_effect": {
+        "visual_vfx": "wave"
+      },
+      "etymology_parts": "in(中)+flu(流れる)",
+      "context_sentences": [
+        {
+          "en": "A single word has a wide influence.",
+          "ja": "たった一つの言葉が広い影響力を持つ。",
+          "ko": "たった一つの言葉が広い影響力を持つ。",
+          "es": "A single word has a wide influence."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "kyoiku_shuppan"
+      ]
+    },
+    {
+      "word_id": "w30",
+      "lemma": "encourage",
+      "pos": "verb",
+      "ipa": "/ɪnˈkʌr.ɪdʒ/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "励ます",
+        "en": "give confidence",
+        "ko": "격려하다",
+        "es": "animar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "heal"
+      },
+      "etymology_parts": "en(する)+courage(勇気)",
+      "context_sentences": [
+        {
+          "en": "Your voice can encourage the ghost.",
+          "ja": "あなたの声はゴーストを励ませる。",
+          "ko": "あなたの声はゴーストを励ませる。",
+          "es": "Your voice can encourage the ghost."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w31",
+      "lemma": "responsible",
+      "pos": "adjective",
+      "ipa": "/rɪˈspɒn.sə.bəl/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "責任がある",
+        "en": "having a duty",
+        "ko": "책임감 있는",
+        "es": "responsable"
+      },
+      "semantic_effect": {
+        "visual_vfx": "seal"
+      },
+      "etymology_parts": "re+spond(答える)",
+      "context_sentences": [
+        {
+          "en": "Guardians are responsible for the tower.",
+          "ja": "守護者は塔を守る責任を担う。",
+          "ko": "守護者は塔を守る責任を担う。",
+          "es": "Guardians are responsible for the tower."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w32",
+      "lemma": "achieve",
+      "pos": "verb",
+      "ipa": "/əˈtʃiːv/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "達成する",
+        "en": "reach a goal",
+        "ko": "성취하다",
+        "es": "lograr"
+      },
+      "semantic_effect": {
+        "visual_vfx": "crown"
+      },
+      "etymology_parts": "a(へ)+chief(頂点)",
+      "context_sentences": [
+        {
+          "en": "We can achieve harmony together.",
+          "ja": "私たちは共に調和を達成できる。",
+          "ko": "私たちは共に調和を達成できる。",
+          "es": "We can achieve harmony together."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w33",
+      "lemma": "preserve",
+      "pos": "verb",
+      "ipa": "/prɪˈzɜːv/",
+      "cefr": "B2",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "保存する",
+        "en": "keep in original state",
+        "ko": "보존하다",
+        "es": "preservar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "amber"
+      },
+      "etymology_parts": "pre(前)+serve(守る)",
+      "context_sentences": [
+        {
+          "en": "Preserve the tapestry forever.",
+          "ja": "タペストリーを永遠に保存しよう。",
+          "ko": "タペストリーを永遠に保存しよう。",
+          "es": "Preserve the tapestry forever."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "kyoiku_shuppan",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w34",
+      "lemma": "transform",
+      "pos": "verb",
+      "ipa": "/trænsˈfɔːm/",
+      "cefr": "B2",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "一変させる",
+        "en": "change form completely",
+        "ko": "변형시키다",
+        "es": "transformar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "morph"
+      },
+      "etymology_parts": "trans(越えて)+form(形)",
+      "context_sentences": [
+        {
+          "en": "Words transform the void into art.",
+          "ja": "言葉が虚無を芸術へと一変させる。",
+          "ko": "言葉が虚無を芸術へと一変させる。",
+          "es": "Words transform the void into art."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w35",
+      "lemma": "environment",
+      "pos": "noun",
+      "ipa": "/ɪnˈvaɪ.rən.mənt/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "環境",
+        "en": "natural world around us",
+        "ko": "환경",
+        "es": "medio ambiente"
+      },
+      "semantic_effect": {
+        "visual_vfx": "bloom"
+      },
+      "etymology_parts": "en(囲む)+viron(輪)",
+      "context_sentences": [
+        {
+          "en": "Protect the fragile ink environment.",
+          "ja": "繊細な墨の環境を守り抜こう。",
+          "ko": "繊細な墨の環境を守り抜こう。",
+          "es": "Protect the fragile ink environment."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "mitsumura"
+      ]
+    },
+    {
+      "word_id": "w36",
+      "lemma": "communicate",
+      "pos": "verb",
+      "ipa": "/kəˈmjuː.nɪ.keɪt/",
+      "cefr": "B1",
+      "tier": "JHS_3",
+      "meanings": {
+        "ja": "意思疎通する",
+        "en": "share information",
+        "ko": "소통하다",
+        "es": "comunicar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "link"
+      },
+      "etymology_parts": "com(共に)+mun(共有)",
+      "context_sentences": [
+        {
+          "en": "Learn to communicate across borders.",
+          "ja": "国境を越えて意思疎通する方法を学ぼう。",
+          "ko": "国境を越えて意思疎通する方法を学ぼう。",
+          "es": "Learn to communicate across borders."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan"
+      ]
+    },
+    {
+      "word_id": "w37",
+      "lemma": "innovative",
+      "pos": "adjective",
+      "ipa": "/ˈɪn.ə.veɪ.tɪv/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "革新的な",
+        "en": "featuring new ideas",
+        "ko": "혁신적인",
+        "es": "innovador"
+      },
+      "semantic_effect": {
+        "visual_vfx": "gear"
+      },
+      "etymology_parts": "in(中)+nov(新しい)+ative",
+      "context_sentences": [
+        {
+          "en": "They proposed an innovative design.",
+          "ja": "彼らは革新的な設計を提案した。",
+          "ko": "彼らは革新的な設計を提案した。",
+          "es": "They proposed an innovative design."
+        }
+      ],
+      "publishers": [
+        "suken",
+        "keirinkan",
+        "tokyo_shoseki",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w38",
+      "lemma": "perspective",
+      "pos": "noun",
+      "ipa": "/pəˈspek.tɪv/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "視点・見方",
+        "en": "way of viewing",
+        "ko": "관점",
+        "es": "perspectiva"
+      },
+      "semantic_effect": {
+        "visual_vfx": "shift"
+      },
+      "etymology_parts": "per(通して)+spect(見る)",
+      "context_sentences": [
+        {
+          "en": "Changing perspective reveals a doorway.",
+          "ja": "視点を変えると隠れた扉が見える。",
+          "ko": "視点を変えると隠れた扉が見える。",
+          "es": "Changing perspective reveals a doorway."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "taishukan",
+        "suken",
+        "daiichi"
+      ]
+    },
+    {
+      "word_id": "w39",
+      "lemma": "significant",
+      "pos": "adjective",
+      "ipa": "/sɪɡˈnɪf.ɪ.kənt/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "重要な・意義深い",
+        "en": "great or important",
+        "ko": "중요한",
+        "es": "significativo"
+      },
+      "semantic_effect": {
+        "visual_vfx": "beam"
+      },
+      "etymology_parts": "sign(印)+fic(作る)",
+      "context_sentences": [
+        {
+          "en": "Every step creates a significant shift.",
+          "ja": "一歩一歩が重要な変化を生む。",
+          "ko": "一歩一歩が重要な変化を生む。",
+          "es": "Every step creates a significant shift."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "suken",
+        "kirihara",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w40",
+      "lemma": "contribute",
+      "pos": "verb",
+      "ipa": "/kənˈtrɪb.juːt/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "貢献する",
+        "en": "help achieve a result",
+        "ko": "기여하다",
+        "es": "contribuir"
+      },
+      "semantic_effect": {
+        "visual_vfx": "stream"
+      },
+      "etymology_parts": "con(共に)+tribute(与える)",
+      "context_sentences": [
+        {
+          "en": "Your words contribute to the guild.",
+          "ja": "あなたの言葉がギルドに貢献する。",
+          "ko": "あなたの言葉がギルドに貢献する。",
+          "es": "Your words contribute to the guild."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "keirinkan",
+        "suken"
+      ]
+    },
+    {
+      "word_id": "w41",
+      "lemma": "establish",
+      "pos": "verb",
+      "ipa": "/ɪˈstæb.lɪʃ/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "確立する・設立する",
+        "en": "set up permanently",
+        "ko": "확립하다",
+        "es": "establecer"
+      },
+      "semantic_effect": {
+        "visual_vfx": "pillar"
+      },
+      "etymology_parts": "e(外)+stabl(立つ)",
+      "context_sentences": [
+        {
+          "en": "Establish a sanctuary of words.",
+          "ja": "言葉の聖域を確立しよう。",
+          "ko": "言葉の聖域を確立しよう。",
+          "es": "Establish a sanctuary of words."
+        }
+      ],
+      "publishers": [
+        "taishukan",
+        "suken",
+        "daiichi",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w42",
+      "lemma": "phenomenon",
+      "pos": "noun",
+      "ipa": "/fɪˈnɒm.ɪ.nən/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "現象",
+        "en": "observed event",
+        "ko": "현상",
+        "es": "fenómeno"
+      },
+      "semantic_effect": {
+        "visual_vfx": "aurora"
+      },
+      "etymology_parts": "phen(光り現れる)",
+      "context_sentences": [
+        {
+          "en": "The glowing ink rain is a phenomenon.",
+          "ja": "光るインクの雨は珍しい現象だ。",
+          "ko": "光るインクの雨は珍しい現象だ。",
+          "es": "The glowing ink rain is a phenomenon."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "keirinkan",
+        "suken",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w43",
+      "lemma": "efficient",
+      "pos": "adjective",
+      "ipa": "/ɪˈfɪʃ.ənt/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "効率的な",
+        "en": "maximum output, low waste",
+        "ko": "효율적인",
+        "es": "eficiente"
+      },
+      "semantic_effect": {
+        "visual_vfx": "orbit"
+      },
+      "etymology_parts": "ef(外)+fic(作る)",
+      "context_sentences": [
+        {
+          "en": "SRS is the most efficient memory path.",
+          "ja": "間隔反復は最も効率的な記憶法だ。",
+          "ko": "間隔反復は最も効率的な記憶法だ。",
+          "es": "SRS is the most efficient memory path."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "sanseido",
+        "bun_eido",
+        "zoshindo"
+      ]
+    },
+    {
+      "word_id": "w44",
+      "lemma": "adapt",
+      "pos": "verb",
+      "ipa": "/əˈdæpt/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "適応する",
+        "en": "adjust to new conditions",
+        "ko": "적응하다",
+        "es": "adaptar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "morph"
+      },
+      "etymology_parts": "ad(へ)+apt(合う)",
+      "context_sentences": [
+        {
+          "en": "NOAH can adapt to any biome.",
+          "ja": "ノアはどんな環境にも適応できる。",
+          "ko": "ノアはどんな環境にも適応できる。",
+          "es": "NOAH can adapt to any biome."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "taishukan",
+        "keirinkan",
+        "daiichi"
+      ]
+    },
+    {
+      "word_id": "w45",
+      "lemma": "diversity",
+      "pos": "noun",
+      "ipa": "/daɪˈvɜː.sə.ti/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "多様性",
+        "en": "many different forms",
+        "ko": "다양성",
+        "es": "diversidad"
+      },
+      "semantic_effect": {
+        "visual_vfx": "prism"
+      },
+      "etymology_parts": "di(離れて)+vers(向く)",
+      "context_sentences": [
+        {
+          "en": "Diversity brings richness to the world.",
+          "ja": "多様性が世界に豊かさをもたらす。",
+          "ko": "多様性が世界に豊かさをもたらす。",
+          "es": "Diversity brings richness to the world."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "sanseido",
+        "taishukan",
+        "suken",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w46",
+      "lemma": "empathy",
+      "pos": "noun",
+      "ipa": "/ˈem.pə.θi/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "共感",
+        "en": "understanding feelings",
+        "ko": "공감",
+        "es": "empatía"
+      },
+      "semantic_effect": {
+        "visual_vfx": "heal"
+      },
+      "etymology_parts": "em(中)+path(感じる)",
+      "context_sentences": [
+        {
+          "en": "Empathy turned the guardian into an ally.",
+          "ja": "共感が守護者を味方へと変えた。",
+          "ko": "共感が守護者を味方へと変えた。",
+          "es": "Empathy turned the guardian into an ally."
+        }
+      ],
+      "publishers": [
+        "sanseido",
+        "taishukan",
+        "suken",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w47",
+      "lemma": "persuade",
+      "pos": "verb",
+      "ipa": "/pəˈsweɪd/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "説得する",
+        "en": "convince someone",
+        "ko": "설득하다",
+        "es": "persuadir"
+      },
+      "semantic_effect": {
+        "visual_vfx": "link"
+      },
+      "etymology_parts": "per(完全に)+suade(勧める)",
+      "context_sentences": [
+        {
+          "en": "Use logic to persuade the gatekeeper.",
+          "ja": "論理を使って門番を説得しよう。",
+          "ko": "論理を使って門番を説得しよう。",
+          "es": "Use logic to persuade the gatekeeper."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "daiichi",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w48",
+      "lemma": "analyze",
+      "pos": "verb",
+      "ipa": "/ˈæn.əl.aɪz/",
+      "cefr": "B2",
+      "tier": "HS_EC1",
+      "meanings": {
+        "ja": "分析する",
+        "en": "examine in detail",
+        "ko": "분석하다",
+        "es": "analizar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "radar"
+      },
+      "etymology_parts": "ana(上へ)+lyze(解く)",
+      "context_sentences": [
+        {
+          "en": "Analyze the root before you cast.",
+          "ja": "詠唱する前に語源を分析しよう。",
+          "ko": "詠唱する前に語源を分析しよう。",
+          "es": "Analyze the root before you cast."
+        }
+      ],
+      "publishers": [
+        "suken",
+        "keirinkan",
+        "taishukan"
+      ]
+    },
+    {
+      "word_id": "w49",
+      "lemma": "inevitable",
+      "pos": "adjective",
+      "ipa": "/ɪnˈev.ɪ.tə.bəl/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "避けられない・必然の",
+        "en": "unavoidable",
+        "ko": "피할 수 없는",
+        "es": "inevitable"
+      },
+      "semantic_effect": {
+        "visual_vfx": "lock"
+      },
+      "etymology_parts": "in(否定)+e+vit(避ける)",
+      "context_sentences": [
+        {
+          "en": "Victory is inevitable with sharp memory.",
+          "ja": "記憶が鋭ければ勝利は必然だ。",
+          "ko": "記憶が鋭ければ勝利は必然だ。",
+          "es": "Victory is inevitable with sharp memory."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "suken",
+        "keirinkan",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w50",
+      "lemma": "fundamental",
+      "pos": "adjective",
+      "ipa": "/ˌfʌn.dəˈmen.təl/",
+      "cefr": "B2",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "根本的な",
+        "en": "forming a core base",
+        "ko": "근본적인",
+        "es": "fundamental"
+      },
+      "semantic_effect": {
+        "visual_vfx": "pillar"
+      },
+      "etymology_parts": "fund(底)+mental",
+      "context_sentences": [
+        {
+          "en": "Vocabulary is a fundamental pillar.",
+          "ja": "語彙は表現の根本的な柱である。",
+          "ko": "語彙は表現の根本的な柱である。",
+          "es": "Vocabulary is a fundamental pillar."
+        }
+      ],
+      "publishers": [
+        "taishukan",
+        "suken",
+        "daiichi",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w51",
+      "lemma": "sophisticated",
+      "pos": "adjective",
+      "ipa": "/səˈfɪs.tɪ.keɪ.tɪd/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "洗練された・精巧な",
+        "en": "highly refined",
+        "ko": "정교한",
+        "es": "sofisticado"
+      },
+      "semantic_effect": {
+        "visual_vfx": "halo"
+      },
+      "etymology_parts": "soph(知恵)",
+      "context_sentences": [
+        {
+          "en": "A sophisticated lock opened the gate.",
+          "ja": "精巧な錠前が門を開いた。",
+          "ko": "精巧な錠前が門を開いた。",
+          "es": "A sophisticated lock opened the gate."
+        }
+      ],
+      "publishers": [
+        "sanseido",
+        "keirinkan",
+        "suken",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w52",
+      "lemma": "controversial",
+      "pos": "adjective",
+      "ipa": "/ˌkɒn.trəˈvɜː.ʃəl/",
+      "cefr": "B2",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "議論を呼ぶ",
+        "en": "causing debate",
+        "ko": "논란이 많은",
+        "es": "polémico"
+      },
+      "semantic_effect": {
+        "visual_vfx": "clash"
+      },
+      "etymology_parts": "contro(反対)+vers(向く)",
+      "context_sentences": [
+        {
+          "en": "They debated a controversial rule.",
+          "ja": "彼らは議論を呼ぶ規則を討論した。",
+          "ko": "彼らは議論を呼ぶ規則を討論した。",
+          "es": "They debated a controversial rule."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "taishukan",
+        "bun_eido",
+        "zoshindo"
+      ]
+    },
+    {
+      "word_id": "w53",
+      "lemma": "comprehensive",
+      "pos": "adjective",
+      "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "包括的な・網羅的な",
+        "en": "including all elements",
+        "ko": "포괄적인",
+        "es": "integral"
+      },
+      "semantic_effect": {
+        "visual_vfx": "bloom"
+      },
+      "etymology_parts": "com(完全に)+prehend(掴む)",
+      "context_sentences": [
+        {
+          "en": "A comprehensive atlas of all textbooks.",
+          "ja": "全教科書の包括的なアトラス。",
+          "ko": "全教科書の包括的なアトラス。",
+          "es": "A comprehensive atlas of all textbooks."
+        }
+      ],
+      "publishers": [
+        "suken",
+        "keirinkan",
+        "daiichi",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w54",
+      "lemma": "implement",
+      "pos": "verb",
+      "ipa": "/ˈɪm.plɪ.ment/",
+      "cefr": "B2",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "実行する・実装する",
+        "en": "put into action",
+        "ko": "실행하다",
+        "es": "implementar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "gear"
+      },
+      "etymology_parts": "im(中)+ple(満たす)",
+      "context_sentences": [
+        {
+          "en": "Implement your plan on the island.",
+          "ja": "島で計画を実行に移そう。",
+          "ko": "島で計画を実行に移そう。",
+          "es": "Implement your plan on the island."
+        }
+      ],
+      "publishers": [
+        "kairyudo",
+        "sanseido",
+        "suken",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w55",
+      "lemma": "consequence",
+      "pos": "noun",
+      "ipa": "/ˈkɒn.sɪ.kwəns/",
+      "cefr": "B2",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "結果・重大性",
+        "en": "effect of an action",
+        "ko": "결과",
+        "es": "consecuencia"
+      },
+      "semantic_effect": {
+        "visual_vfx": "wave"
+      },
+      "etymology_parts": "con(共に)+sequ(続く)",
+      "context_sentences": [
+        {
+          "en": "Every word triggers a consequence.",
+          "ja": "すべての言葉が結果を引き起こす。",
+          "ko": "すべての言葉が結果を引き起こす。",
+          "es": "Every word triggers a consequence."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "taishukan",
+        "keirinkan",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w56",
+      "lemma": "substantial",
+      "pos": "adjective",
+      "ipa": "/səbˈstæn.ʃəl/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "実質的な・かなりの",
+        "en": "of great worth or size",
+        "ko": "상당한",
+        "es": "sustancial"
+      },
+      "semantic_effect": {
+        "visual_vfx": "beam"
+      },
+      "etymology_parts": "sub(下)+stant(立つ)",
+      "context_sentences": [
+        {
+          "en": "Voice resonance dealt substantial impact.",
+          "ja": "音声詠唱がかなりの衝撃を与えた。",
+          "ko": "音声詠唱がかなりの衝撃を与えた。",
+          "es": "Voice resonance dealt substantial impact."
+        }
+      ],
+      "publishers": [
+        "suken",
+        "daiichi",
+        "kirihara",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w57",
+      "lemma": "demonstrate",
+      "pos": "verb",
+      "ipa": "/ˈdem.ən.streɪt/",
+      "cefr": "B2",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "実証する・実演する",
+        "en": "clearly show truth",
+        "ko": "입증하다",
+        "es": "demostrar"
+      },
+      "semantic_effect": {
+        "visual_vfx": "prism"
+      },
+      "etymology_parts": "de(完全に)+monstr(示す)",
+      "context_sentences": [
+        {
+          "en": "Demonstrate mastery in the final trial.",
+          "ja": "最終試練で熟達を実証しよう。",
+          "ko": "最終試練で熟達を実証しよう。",
+          "es": "Demonstrate mastery in the final trial."
+        }
+      ],
+      "publishers": [
+        "tokyo_shoseki",
+        "kairyudo",
+        "sanseido",
+        "taishukan"
+      ]
+    },
+    {
+      "word_id": "w58",
+      "lemma": "authentic",
+      "pos": "adjective",
+      "ipa": "/ɔːˈθen.tɪk/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "本物の・真正の",
+        "en": "genuine and real",
+        "ko": "진정한",
+        "es": "auténtico"
+      },
+      "semantic_effect": {
+        "visual_vfx": "crown"
+      },
+      "etymology_parts": "auto(自ら)+hent(成す)",
+      "context_sentences": [
+        {
+          "en": "Your authentic voice restored the world.",
+          "ja": "あなたの本物の声が世界を蘇らせた。",
+          "ko": "あなたの本物の声が世界を蘇らせた。",
+          "es": "Your authentic voice restored the world."
+        }
+      ],
+      "publishers": [
+        "taishukan",
+        "suken",
+        "keirinkan",
+        "kirihara",
+        "iizuna"
+      ]
+    },
+    {
+      "word_id": "w59",
+      "lemma": "hypothesis",
+      "pos": "noun",
+      "ipa": "/haɪˈpɒθ.ə.sɪs/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "仮説",
+        "en": "proposed explanation",
+        "ko": "가설",
+        "es": "hipótesis"
+      },
+      "semantic_effect": {
+        "visual_vfx": "radar"
+      },
+      "etymology_parts": "hypo(下)+thesis(置く)",
+      "context_sentences": [
+        {
+          "en": "Test your hypothesis in the observatory.",
+          "ja": "天文台であなたの仮説を検証しよう。",
+          "ko": "天文台であなたの仮説を検証しよう。",
+          "es": "Test your hypothesis in the observatory."
+        }
+      ],
+      "publishers": [
+        "suken",
+        "keirinkan",
+        "kirihara"
+      ]
+    },
+    {
+      "word_id": "w60",
+      "lemma": "synthesis",
+      "pos": "noun",
+      "ipa": "/ˈsɪn.θə.sɪs/",
+      "cefr": "C1",
+      "tier": "HS_EC2_3",
+      "meanings": {
+        "ja": "統合・合成",
+        "en": "combining into a whole",
+        "ko": "통합",
+        "es": "síntesis"
+      },
+      "semantic_effect": {
+        "visual_vfx": "aurora"
+      },
+      "etymology_parts": "syn(共に)+thesis(置く)",
+      "context_sentences": [
+        {
+          "en": "Etymology synthesis unlocks rare powers.",
+          "ja": "語源の統合が稀少な力を解放する。",
+          "ko": "語源の統合が稀少な力を解放する。",
+          "es": "Etymology synthesis unlocks rare powers."
+        }
+      ],
+      "publishers": [
+        "suken",
+        "daiichi",
+        "iizuna"
+      ]
+    }
+  ]
+}
