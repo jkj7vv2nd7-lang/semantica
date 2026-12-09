@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEMANTICA 完全マニュアル | 言葉が物理になる2.5D英単語RPG</title>
+<meta name="description" content="SEMANTICA（セマンティカ）の完全マニュアル。遊び方・全機能ガイド、単語JSONの追加方法、GitHub公開手順。">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#070b16;color:#e8ecf4;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif;line-height:1.85;font-size:16px}
+header{background:linear-gradient(135deg,#0b1226,#101d3d);border-bottom:1px solid #22355e;padding:28px 20px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header .wrap{padding:0 20px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.04em}
+.sub{color:#9fb4d8;margin:0;font-size:14px}
+main{padding:28px 0 56px}
+h2{font-size:22px;border-left:5px solid #35c4dc;padding-left:10px;margin:36px 0 12px}
+h3{font-size:18px;color:#aee6f2;margin:26px 0 8px}
+h4{font-size:16px;color:#cfe0f5;margin:20px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 4px;padding-left:22px}
+li{margin:4px 0}
+code{background:#16233f;color:#ffd479;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0d1526;border:1px solid #22355e;border-radius:10px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;color:#cfe0f5;padding:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid #2a3c63;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#13203c;color:#aee6f2}
+a{color:#6fd7ea}
+hr{border:none;border-top:1px solid #22355e;margin:30px 0}
+.back{display:inline-block;margin-top:8px;background:#35c4dc;color:#06222b;font-weight:700;text-decoration:none;padding:10px 20px;border-radius:999px}
+footer{border-top:1px solid #22355e;padding:18px 20px;color:#8fa3c4;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>SEMANTICA 完全マニュアル</h1>
+<p class="sub">言葉が物理になる2.5D英単語RPG ― 遊び方・単語の増やし方・公開手順</p>
+<a class="back" href="./index.html">▶ アプリを開く</a>
+</div></header>
+<main><div class="wrap">
+<h2>SEMANTICA 完全マニュアル（操作ガイド・JSON単語拡張・GitHub運用）</h2>
+<h3>1. アプリの遊び方・全機能ガイド</h3>
+<h4>① 箱庭ワールド（Semantic Action）</h4>
+<ol><li>画面上部の「<strong>箱庭ワールド</strong>」を開くと、最初は色も音もない墨絵の2.5D浮遊島が表示されます。</li><li>画面左上のクエスト文を読み、画面下部に並んだ4枚の単語カードから状況に合うカードを<strong>クリック（または箱庭へドラッグ＆ドロップ）</strong>します。</li><li>正解すると光の波紋が広がり、箱庭に色・粒子・効果音が戻ります。</li><li>各カードの右下の <strong>🔊 アイコン</strong> を押すと、解答前でも英語発音を確認できます。</li></ol>
+<h4>② スペル戦（アクティブ・リコール）＆ 音声詠唱ブースト（3x）</h4>
+<ul><li><strong>スペル戦</strong>: クエストバナー右上の「<strong>スペル戦</strong>」を押すと4択が消え、タイピング入力モードになります。Enterキーでも送信できます。</li><li><strong>音声詠唱 3x</strong>: 「<strong>音声詠唱 3x</strong>」を押してマイクに向かいターゲット単語を発音すると、通常10 Coinsのところ <strong>30 Coins（3倍報酬）</strong> を獲得できます（Chrome / Edge / Safari等のWeb Speech Recognition対応ブラウザで動作）。</li></ul>
+<h4>③ 忘却曲線SRS × 忘却テスト（Entropy）</h4>
+<ul><li>学習した単語は記憶保持率（0〜100%）が記録されます。</li><li>右上の「<strong>忘却テスト</strong>」ボタンを押すと記憶の風化を即座にテストでき、保持率70%未満の単語を優先復元するクエストが発生します。</li></ul>
+<h4>④ 語源錬金術（Etymology Forge）</h4>
+<ul><li>「<strong>語源錬金術</strong>」タブで接頭辞・語根・接尾辞のカケラ（例: <code>in-</code> + <code>nov</code> + <code>-ative</code>）を3つ選んで「<strong>語源を錬成する</strong>」を押すと、語彙が合成され、以後のバトルで語源ヒントが常時表示されるバフが発動します。</li></ul>
+<h4>⑤ 単語図鑑・アプリ内単語登録・弱点特訓</h4>
+<ul><li>「<strong>単語図鑑</strong>」タブでは学年別・キーワード別の検索ができ、カードをクリックすると詳細確認と発音再生ができます。</li><li>「<strong>＋ 単語登録</strong>」ボタンから新しい英単語・品詞・発音記号・和訳・語源・例文をその場で追加できます。追加した単語は「<strong>教科書アトラス</strong>」タブの「<strong>JSON書出</strong>」でダウンロード保存できます。</li></ul>
+<h4>⑥ 継続ギミック（Daily Tapestry / Time Shield / Yesterday&#x27;s Ghost）</h4>
+<ul><li><strong>今日の言霊タペストリー</strong>: その日覚えた単語が1枚の詩的なアートとして右パネルに描かれます。</li><li><strong>Ink Shop（盾アイコン）</strong>: 貯めたCoins（50 Coins）で「Time Shield」を購入すると、忙しい日に1日休んでも連続日数（Streak）が保護されます。</li><li><strong>昨日の自分との共闘</strong>: 箱庭を歩く半透明の「Ghost」の近くにある「昨日の自分を助ける (+30)」を押すとシンクロ報酬が獲得できます。</li></ul>
+<hr>
+<h3>2. <code>data/semantica_words.json</code> を使った単語の追加・一括登録方法</h3>
+<p>中学・高校の全単語（4,000〜5,000語以上）へ拡張したい場合は、同梱の <code>data/semantica_words.json</code> をテキストエディタ（VS Code等）で編集し、アプリ内の「教科書アトラス」＞「<strong>JSON読込</strong>」から読み込ませてください。</p>
+<h4>JSONフォーマット仕様</h4>
+<pre><code>{
+  &quot;schema_version&quot;: &quot;1.0.0&quot;,
+  &quot;words&quot;: [
+    {
+      &quot;word_id&quot;: &quot;w_custom_001&quot;,
+      &quot;lemma&quot;: &quot;resilient&quot;,
+      &quot;pos&quot;: &quot;adjective&quot;,
+      &quot;ipa&quot;: &quot;/rɪˈzɪl.i.ənt/&quot;,
+      &quot;cefr&quot;: &quot;B2&quot;,
+      &quot;tier&quot;: &quot;HS_EC1&quot;,
+      &quot;meanings&quot;: {
+        &quot;ja&quot;: &quot;回復力のある、しなやかな&quot;,
+        &quot;en&quot;: &quot;able to recover quickly from difficulties&quot;,
+        &quot;ko&quot;: &quot;회복력이 있는&quot;,
+        &quot;es&quot;: &quot;resiliente&quot;
+      },
+      &quot;semantic_effect&quot;: {
+        &quot;visual_vfx&quot;: &quot;bloom&quot;
+      },
+      &quot;etymology_parts&quot;: &quot;re(再び)+sil(跳ねる)+ent&quot;,
+      &quot;context_sentences&quot;: [
+        {
+          &quot;en&quot;: &quot;Resilient spirits bloom even after dark storms.&quot;,
+          &quot;ja&quot;: &quot;しなやかな精霊は暗い嵐の後でも花開く。&quot;,
+          &quot;ko&quot;: &quot;회복력 있는 정령은 폭풍 뒤에도 꽃을 피운다.&quot;,
+          &quot;es&quot;: &quot;Los espíritus resilientes florecen tras la tormenta.&quot;
+        }
+      ],
+      &quot;publishers&quot;: [&quot;tokyo_shoseki&quot;, &quot;suken&quot;]
+    }
+  ]
+}</code></pre>
+<h4>各フィールドの許容値</h4>
+<div class="tw"><table><thead><tr><th>フィールド</th><th>説明</th><th>指定できる値の例</th></tr></thead><tbody><tr><td><code>tier</code></td><td>学年・レベル区分</td><td><code>JHS_1</code>, <code>JHS_2</code>, <code>JHS_3</code>, <code>HS_EC1</code>, <code>HS_EC2_3</code></td></tr><tr><td><code>pos</code></td><td>品詞（NOAHの進化に連動）</td><td><code>verb</code>, <code>adjective</code>, <code>noun</code></td></tr><tr><td><code>publishers</code></td><td>出現する教科書会社ID</td><td>中学: <code>tokyo_shoseki</code>, <code>kairyudo</code>, <code>sanseido</code>, <code>kyoiku_shuppan</code>, <code>mitsumura</code>, <code>keirinkan</code> / 高校: 左記＋ <code>taishukan</code>, <code>suken</code>, <code>bun_eido</code>, <code>zoshindo</code>, <code>daiichi</code>, <code>kirihara</code>, <code>iizuna</code></td></tr></tbody></table></div>
+<hr>
+<h3>3. GitHubへのアップロード＆公開手順（コマンド版・ブラウザ版）</h3>
+<h4>方法A：ブラウザだけで公開（インストール不要）</h4>
+<ol><li>GitHub（https://github.com）にログインし、右上の「<strong>+</strong>」＞「<strong>New repository</strong>」をクリック。</li><li>Repository name に <code>semantica</code> と入力し、Public を選んで「<strong>Create repository</strong>」をクリック。</li><li>「<strong>uploading an existing file</strong>」リンクをクリックし、本ZIPを解凍したフォルダ内の <code>index.html</code>, <code>README.md</code>, <code>MANUAL.md</code>, <code>data</code> フォルダをまとめてドラッグ＆ドロップ。</li><li>「<strong>Commit changes</strong>」をクリック。</li><li>上部タブの <strong>Settings</strong> ＞ 左メニュー <strong>Pages</strong> ＞ Branch を <code>main</code> / <code>/ (root)</code> に設定して <strong>Save</strong>。数分後に表示されるURLから世界中どこからでもアクセスできます。</li></ol>
+<h4>方法B：Gitコマンドで公開する場合</h4>
+<pre><code>git init
+git add .
+git commit -m &quot;Initial release: SEMANTICA 2.5D Vocabulary RPG&quot;
+git branch -M main
+git remote add origin https://github.com/&lt;あなたのID&gt;/semantica.git
+git push -u origin main</code></pre>
+</div></main>
+<footer>SEMANTICA ― 中学・高校の英単語学習アプリ（学習指導要領対応）</footer>
+</body>
+</html>
